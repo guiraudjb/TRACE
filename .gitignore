@@ -1,1 +1,4 @@
 TRACE-SCAN/
+__pycache__/
+*.pyc
+.nfs*

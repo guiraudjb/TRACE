@@ -67,6 +67,25 @@ if [ $? -ne 0 ]; then echo -e "\n\e[1;31m=== ERREUR LORS DE LA RESTAURATION ===\
 
 echo -e "\n\e[1;32m=== RESTAURATION TERMINÉE ===\e[0m"
 
+# Ré-application des migrations de schéma (1.0.6).
+# Une sauvegarde contient l'intégralité du schéma (droits, fonctions, triggers) tel
+# qu'il était à la date du dump. Restaurer un dump antérieur réintroduirait donc les
+# correctifs de sécurité au niveau base déjà livrés (ex. accès anonyme à l'inventaire,
+# droits d'un agent, politique de mot de passe, garde-fous de suppression). Les
+# migrations étant idempotentes, on les rejoue toutes dans l'ordre : la base restaurée
+# est ainsi toujours réalignée sur l'état de sécurité de la version installée, quelle
+# que soit l'ancienneté de la sauvegarde.
+MIGRATIONS_DIR="/usr/share/trace/migrations"
+echo "Ré-application des migrations de schéma (alignement sur la version installée)..."
+for MIGRATION in $(ls "$MIGRATIONS_DIR"/*.sql 2>/dev/null | sort -V); do
+    echo "  -> $(basename "$MIGRATION" .sql)"
+    if ! sudo -u postgres psql -v ON_ERROR_STOP=1 -q -d "$DB_NAME" -f "$MIGRATION"; then
+        echo -e "\e[1;31mÉCHEC de la migration $(basename "$MIGRATION"). La base est restaurée mais les correctifs de sécurité ne sont PAS tous ré-appliqués : intervenir manuellement avant remise en service.\e[0m"
+        exit 1
+    fi
+done
+echo -e "\e[1;32mMigrations ré-appliquées.\e[0m"
+
 # Resynchronisation du secret JWT entre la base restaurée et PostgREST.
 # Sans cette étape, login() signe les tokens avec l'ancien secret (celui de la
 # sauvegarde) alors que PostgREST les valide avec celui de l'installation courante.

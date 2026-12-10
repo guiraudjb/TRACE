@@ -223,7 +223,7 @@ meta = [
     ("Version du document", "5 (remplace la v4 du 20/08/2026, la v3 du 19/08/2026 et la v2 de juin 2026)"),
     ("Date de mise à jour", TODAY),
     ("Auteur", "Analyse technique assistée (Claude Sonnet 5)"),
-    ("Applications", "TRACE (5 paquets Debian : trace-server 1.0.5, trace-zebra-printer 1.0.2, paquets de sauvegarde 1.0.1) & TRACE-SCAN (PWA satellite, hors paquet)"),
+    ("Applications", "TRACE (5 paquets Debian : trace-server 1.0.6, trace-zebra-printer 1.0.2, paquets de sauvegarde 1.0.1) & TRACE-SCAN (PWA satellite, hors paquet)"),
     ("Cible système", "Debian 13 (Trixie), amd64"),
     ("Pendant machine-lisible", "sbom/trace-sbom-cyclonedx.json (CycloneDX 1.6, validé sans erreur)"),
     ("Derniers correctifs sécurité", "19/11/2026 — release trace-server 1.0.3 / trace-zebra-printer 1.0.2 (TRACE-2026-001 à 003) ; 10/12/2026 — release trace-server 1.0.4 (TRACE-2026-004/005 + durcissements postinst, Nginx, API) et dernière copie de jsPDF 2.5.1 (TRACE-SCAN) mise à jour, voir §5"),
@@ -490,9 +490,10 @@ rows5 = [
     ("14", "Aucune politique de mot de passe : creer_utilisateur et reinitialiser_mdp acceptaient un mot de passe de longueur quelconque.", "Durcissement (10/12/2026)", "trace-server 1.0.5 : minimum 12 caractères imposé côté serveur (RAISE EXCEPTION) à la création et à la réinitialisation ; indice et minlength côté interface. Migration 1.0.5.sql."),
     ("15", "Aucun garde-fou de suppression de compte : un administrateur pouvait, via DELETE sur /utilisateurs, supprimer son propre compte ou le dernier administrateur et verrouiller l'application.", "Durcissement (10/12/2026)", "trace-server 1.0.5 : déclencheur BEFORE DELETE refusant la suppression de son propre compte et du dernier administrateur. Vérifié : suppression bloquée, suppression d'un autre compte conservée."),
     ("16", "Le bouton d'import de fichier (création/réaffectation en masse) était visible pour le rôle lecteur, alors que le serveur rejette déjà ses écritures (incohérence d'interface, pas de faille).", "Mineur (hygiène)", "trace-server 1.0.5 : bouton d'import masqué pour le lecteur (reste visible pour l'agent, à qui l'import est destiné)."),
+    ("17", "TRACE-2026-007 (moyenne) : régression de sécurité à la restauration. Une sauvegarde contient tout le schéma (droits, fonctions, triggers) à sa date ; trace_restore.sh (pg_restore --clean) remplaçait le schéma sans rejouer les migrations, de sorte qu'une sauvegarde ancienne réintroduisait silencieusement les correctifs de sécurité au niveau base.", "Corrigé (10/12/2026)", "trace-server 1.0.6 : trace_restore.sh rejoue toutes les migrations (idempotentes) après la restauration, réalignant la base sur la version installée, puis resynchronise le secret JWT. Vérifié : restauration d'un dump 1.0.3 → protections 1.0.3/1.0.4/1.0.5 ré-appliquées."),
 ]
 pdf.wrap_table(["#", "Constat", "Sévérité", "Recommandation"], rows5, w5, align=["CENTER", "LEFT", "CENTER", "LEFT"],
-                row_colors=[GREEN_BG, GREEN_BG, GREEN_BG, None, GREEN_BG, None, GREEN_BG, GREEN_BG, GREEN_BG, GREEN_BG, GREEN_BG, GREEN_BG, GREEN_BG, GREEN_BG, GREEN_BG, None])
+                row_colors=[GREEN_BG, GREEN_BG, GREEN_BG, None, GREEN_BG, None, GREEN_BG, GREEN_BG, GREEN_BG, GREEN_BG, GREEN_BG, GREEN_BG, GREEN_BG, GREEN_BG, GREEN_BG, None, GREEN_BG])
 
 # =============================================================================
 # 6. VEILLE ET AUDIT
@@ -515,7 +516,7 @@ pdf.bullet("/etc/sudoers.d/mobitrace-print accorde à www-data l'exécution sans
 pdf.h2("6.3. Gestion du patrimoine logiciel")
 pdf.bullet("Creative Commons (CC BY-NC-SA).", bold_prefix="Licence : ")
 pdf.bullet("GitHub (public). Permet l'utilisation d'outils d'analyse automatique (Dependabot, CodeQL) même sur du code Vanilla JS.", bold_prefix="Dépôt : ")
-pdf.bullet("trace-server 1.0.5, trace-zebra-printer 1.0.2, trace-backup-client, trace-backup-server et trace-backup-server-survey 1.0.1. Incrémenter le numéro de version à chaque modification des scripts postinst ou des fichiers embarqués, et régénérer les .deb via build.sh (qui accepte la liste des seuls paquets à reconstruire). Toute évolution du schéma passe par un fichier usr/share/trace/migrations/<version>.sql.", bold_prefix="Paquets Debian : ")
+pdf.bullet("trace-server 1.0.6, trace-zebra-printer 1.0.2, trace-backup-client, trace-backup-server et trace-backup-server-survey 1.0.1. Incrémenter le numéro de version à chaque modification des scripts postinst ou des fichiers embarqués, et régénérer les .deb via build.sh (qui accepte la liste des seuls paquets à reconstruire). Toute évolution du schéma passe par un fichier usr/share/trace/migrations/<version>.sql.", bold_prefix="Paquets Debian : ")
 
 # =============================================================================
 # 7-8. ANNEXES
