@@ -1,5 +1,5 @@
 Package: trace-backup-server-survey
-Version: 1.0.0
+Version: 1.0.1
 Architecture: all
 Maintainer: Admin mobiTrace <admin@dgfip.finances.gouv.fr>
 Depends: trace-backup-server, mailutils, postfix, debconf

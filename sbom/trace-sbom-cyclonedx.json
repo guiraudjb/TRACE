@@ -2,7 +2,7 @@
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
   "serialNumber": "urn:uuid:af92c254-96eb-43d0-87ad-05e708fae4f2",
-  "version": 3,
+  "version": 4,
   "metadata": {
     "timestamp": "2026-12-10T00:00:00Z",
     "lifecycles": [
@@ -46,6 +46,10 @@
       {
         "name": "trace:release-2026-12-10",
         "value": "Release de securite trace-server 1.0.4 (audit boite blanche du 10/12/2026). P1/TRACE-2026-004 (lecture anonyme de l'inventaire) et P2/TRACE-2026-005 (falsification id_metier/date_saisie par un agent) corriges. Durcissements : postinst sans DROP DATABASE (mode deduit de la seule existence de la base) + schema charge avec ON_ERROR_STOP + webroot en root:root lecture seule (P3) ; en-tetes Nginx HSTS/CSP/X-Frame-Options/X-Content-Type-Options/Referrer-Policy (P4) ; REVOKE EXECUTE ... FROM PUBLIC masquant les fonctions pgcrypto/pg_trgm de l'API (P5). Verifie sur la VM de reference le 10/12/2026. Versions Debian inchangees depuis la release du 19/11/2026."
+      },
+      {
+        "name": "trace:release-2026-12-10-backups",
+        "value": "Paquets de sauvegarde trace-backup-client/server/server-survey portes en 1.0.1 : reconstruction en root:root (TRACE-2026-006), meme correctif que TRACE-2026-003 cote trace-server. Aucun autre changement."
       }
     ]
   },
@@ -76,11 +80,11 @@
     },
     {
       "type": "application",
-      "bom-ref": "trace:trace-backup-client@1.0.0",
+      "bom-ref": "trace:trace-backup-client@1.0.1",
       "name": "trace-backup-client",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "Client NFS : monte automatiquement (systemd automount) le partage de sauvegarde distant.",
-      "purl": "pkg:deb/trace/trace-backup-client@1.0.0?arch=all",
+      "purl": "pkg:deb/trace/trace-backup-client@1.0.1?arch=all",
       "properties": [
         {
           "name": "trace:architecture",
@@ -124,11 +128,11 @@
     },
     {
       "type": "application",
-      "bom-ref": "trace:trace-backup-server@1.0.0",
+      "bom-ref": "trace:trace-backup-server@1.0.1",
       "name": "trace-backup-server",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "Serveur NFS distant : exporte le partage recevant les dumps PostgreSQL quotidiens.",
-      "purl": "pkg:deb/trace/trace-backup-server@1.0.0?arch=all",
+      "purl": "pkg:deb/trace/trace-backup-server@1.0.1?arch=all",
       "properties": [
         {
           "name": "trace:architecture",
@@ -148,11 +152,11 @@
     },
     {
       "type": "application",
-      "bom-ref": "trace:trace-backup-server-survey@1.0.0",
+      "bom-ref": "trace:trace-backup-server-survey@1.0.1",
       "name": "trace-backup-server-survey",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "Sonde de surveillance des sauvegardes : verifie quotidiennement leur presence et alerte par e-mail.",
-      "purl": "pkg:deb/trace/trace-backup-server-survey@1.0.0?arch=all",
+      "purl": "pkg:deb/trace/trace-backup-server-survey@1.0.1?arch=all",
       "properties": [
         {
           "name": "trace:architecture",
@@ -11601,6 +11605,71 @@
           "update"
         ],
         "detail": "Corrige en 1.0.4 : droit de l'agent ramene a UPDATE(gabarit_id, code_sages, lieu_id, statut, remarques) ; journalisation de id_metier et date_saisie ajoutee a log_mobilier_action. Migration 1.0.4.sql. Verifie le 10/12/2026 : agent PATCH id_metier/date_saisie = HTTP 403, reaffectation statut/lieu unitaire et de masse conservee, renommage par administrateur desormais journalise."
+      }
+    },
+    {
+      "bom-ref": "TRACE-2026-006",
+      "id": "TRACE-2026-006",
+      "source": {
+        "name": "TRACE"
+      },
+      "ratings": [
+        {
+          "severity": "medium",
+          "method": "other"
+        }
+      ],
+      "cwes": [
+        282
+      ],
+      "description": "Les trois paquets de sauvegarde (trace-backup-client, trace-backup-server, trace-backup-server-survey) 1.0.0 etaient construits avec l'uid/gid du poste de construction (1000) au lieu de root:root (meme classe que TRACE-2026-003 pour trace-server, non couverte par la release 1.0.3). Sur la cible, l'utilisateur d'uid 1000 pouvait modifier les scripts de sauvegarde installes.",
+      "affects": [
+        {
+          "ref": "trace:trace-backup-client@1.0.1",
+          "versions": [
+            {
+              "range": "vers:deb/<1.0.1",
+              "status": "affected"
+            },
+            {
+              "version": "1.0.1",
+              "status": "unaffected"
+            }
+          ]
+        },
+        {
+          "ref": "trace:trace-backup-server@1.0.1",
+          "versions": [
+            {
+              "range": "vers:deb/<1.0.1",
+              "status": "affected"
+            },
+            {
+              "version": "1.0.1",
+              "status": "unaffected"
+            }
+          ]
+        },
+        {
+          "ref": "trace:trace-backup-server-survey@1.0.1",
+          "versions": [
+            {
+              "range": "vers:deb/<1.0.1",
+              "status": "affected"
+            },
+            {
+              "version": "1.0.1",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "state": "resolved",
+        "response": [
+          "update"
+        ],
+        "detail": "Corrige en 1.0.1 : paquets reconstruits en root:root (build.sh --root-owner-group). Verifie le 10/12/2026 (dpkg-deb -c = root/root)."
       }
     }
   ]

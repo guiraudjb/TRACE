@@ -1,5 +1,5 @@
 Package: trace-backup-server
-Version: 1.0.0
+Version: 1.0.1
 Architecture: all
 Maintainer: Admin TRACE <admin@dgfip.finances.gouv.fr>
 Depends: nfs-kernel-server, debconf

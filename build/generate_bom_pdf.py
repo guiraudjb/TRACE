@@ -223,7 +223,7 @@ meta = [
     ("Version du document", "5 (remplace la v4 du 20/08/2026, la v3 du 19/08/2026 et la v2 de juin 2026)"),
     ("Date de mise à jour", TODAY),
     ("Auteur", "Analyse technique assistée (Claude Sonnet 5)"),
-    ("Applications", "TRACE (5 paquets Debian : trace-server 1.0.4, trace-zebra-printer 1.0.2, paquets de sauvegarde 1.0.0) & TRACE-SCAN (PWA satellite, hors paquet)"),
+    ("Applications", "TRACE (5 paquets Debian : trace-server 1.0.4, trace-zebra-printer 1.0.2, paquets de sauvegarde 1.0.1) & TRACE-SCAN (PWA satellite, hors paquet)"),
     ("Cible système", "Debian 13 (Trixie), amd64"),
     ("Pendant machine-lisible", "sbom/trace-sbom-cyclonedx.json (CycloneDX 1.6, validé sans erreur)"),
     ("Derniers correctifs sécurité", "19/11/2026 — release trace-server 1.0.3 / trace-zebra-printer 1.0.2 (TRACE-2026-001 à 003) ; 10/12/2026 — release trace-server 1.0.4 (TRACE-2026-004/005 + durcissements postinst, Nginx, API) et dernière copie de jsPDF 2.5.1 (TRACE-SCAN) mise à jour, voir §5"),
@@ -486,9 +486,10 @@ rows5 = [
     ("10", "Copies résiduelles de jsPDF 2.5.1 (12 CVE) : utils/archives/ de trace-server, servi par nginx jusqu'à 1.0.2, et TRACE-SCAN/ref code générator/.", "Corrigé (10/12/2026)", "utils/archives/ supprimé en 1.0.3 ; copie TRACE-SCAN mise à jour en 4.2.1 le 10/12/2026. Plus aucune copie de 2.5.1 dans le projet."),
     ("11", "TRACE-2026-004 (haute) : lecture anonyme de l'inventaire complet. Le rôle de connexion divagil avait SELECT sur la vue vue_mobiliers_recherche et EXECUTE (via PUBLIC) sur get_filtres_disponibles et caracteristiques_txt ; une requête sans jeton renvoyait identifiants métier, lieux, statuts et facettes de tout le parc.", "Corrigé (10/12/2026)", "trace-server 1.0.4 : REVOKE de la vue à divagil ; REVOKE EXECUTE à PUBLIC/divagil, GRANT limité à agent/administrateur/lecteur. Migration 1.0.4.sql. Vérifié sur la VM : accès anonyme = HTTP 401."),
     ("12", "TRACE-2026-005 (moyenne) : falsification par un agent. Le rôle agent avait UPDATE sur toute la table mobiliers, pouvant renommer l'identifiant métier (étiquette QR) et antidater date_saisie sans trace dans le journal d'audit.", "Corrigé (10/12/2026)", "trace-server 1.0.4 : droit ramené à UPDATE(gabarit_id, code_sages, lieu_id, statut, remarques) ; id_metier et date_saisie désormais journalisés. Vérifié : PATCH id_metier/date_saisie par agent = HTTP 403, réaffectation unitaire et de masse conservée."),
+    ("13", "TRACE-2026-006 (moyenne) : les trois paquets de sauvegarde 1.0.0 étaient construits avec l'uid/gid du poste de construction (1000) au lieu de root:root — même classe que TRACE-2026-003, non couverte par la release 1.0.3. L'utilisateur d'uid 1000 sur la cible pouvait modifier les scripts de sauvegarde installés.", "Corrigé (10/12/2026)", "Paquets de sauvegarde reconstruits en root:root (build.sh --root-owner-group), portés en 1.0.1. Vérifié : dpkg-deb -c = root/root."),
 ]
 pdf.wrap_table(["#", "Constat", "Sévérité", "Recommandation"], rows5, w5, align=["CENTER", "LEFT", "CENTER", "LEFT"],
-                row_colors=[GREEN_BG, GREEN_BG, GREEN_BG, None, GREEN_BG, None, GREEN_BG, GREEN_BG, GREEN_BG, GREEN_BG, GREEN_BG, GREEN_BG])
+                row_colors=[GREEN_BG, GREEN_BG, GREEN_BG, None, GREEN_BG, None, GREEN_BG, GREEN_BG, GREEN_BG, GREEN_BG, GREEN_BG, GREEN_BG, GREEN_BG])
 
 # =============================================================================
 # 6. VEILLE ET AUDIT
@@ -511,7 +512,7 @@ pdf.bullet("/etc/sudoers.d/mobitrace-print accorde à www-data l'exécution sans
 pdf.h2("6.3. Gestion du patrimoine logiciel")
 pdf.bullet("Creative Commons (CC BY-NC-SA).", bold_prefix="Licence : ")
 pdf.bullet("GitHub (public). Permet l'utilisation d'outils d'analyse automatique (Dependabot, CodeQL) même sur du code Vanilla JS.", bold_prefix="Dépôt : ")
-pdf.bullet("trace-server 1.0.3, trace-zebra-printer 1.0.2, trace-backup-client, trace-backup-server et trace-backup-server-survey 1.0.0. Incrémenter le numéro de version à chaque modification des scripts postinst ou des fichiers embarqués, et régénérer les .deb via build.sh (qui accepte la liste des seuls paquets à reconstruire). Toute évolution du schéma passe par un fichier usr/share/trace/migrations/<version>.sql.", bold_prefix="Paquets Debian : ")
+pdf.bullet("trace-server 1.0.4, trace-zebra-printer 1.0.2, trace-backup-client, trace-backup-server et trace-backup-server-survey 1.0.1. Incrémenter le numéro de version à chaque modification des scripts postinst ou des fichiers embarqués, et régénérer les .deb via build.sh (qui accepte la liste des seuls paquets à reconstruire). Toute évolution du schéma passe par un fichier usr/share/trace/migrations/<version>.sql.", bold_prefix="Paquets Debian : ")
 
 # =============================================================================
 # 7-8. ANNEXES
