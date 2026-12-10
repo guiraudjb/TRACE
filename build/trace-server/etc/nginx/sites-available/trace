@@ -12,6 +12,16 @@ server {
     ssl_certificate /etc/ssl/trace/trace.crt;
     ssl_certificate_key /etc/ssl/trace/trace.key;
 
+    # P4 (1.0.4) : en-têtes de sécurité (défense en profondeur).
+    # 'unsafe-inline' (script/style) reste nécessaire : gestionnaires onclick en
+    # ligne générés par app.js et styles en ligne du DSFR ; data: pour les photos
+    # de gabarits encodées en base64. Tout le reste est servi localement ('self').
+    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header X-Frame-Options "DENY" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+    add_header Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'" always;
+
     # CORRECTION : Le chemin pointe bien vers le dossier TRACE
     root /var/www/html/;
     index index.html;

@@ -138,20 +138,25 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql SECURITY DEFINER;
 
-GRANT EXECUTE ON FUNCTION public.get_filtres_disponibles(INTEGER, VARCHAR, INTEGER) TO divagil, agent, administrateur, lecteur;
+-- P1 (1.0.4) : fonctions SECURITY DEFINER exécutables par PUBLIC par défaut.
+-- On retire PUBLIC et divagil (anonyme) : seuls les rôles authentifiés y ont accès.
+REVOKE EXECUTE ON FUNCTION public.get_filtres_disponibles(INTEGER, VARCHAR, INTEGER) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.get_filtres_disponibles(INTEGER, VARCHAR, INTEGER) TO agent, administrateur, lecteur;
 
 CREATE OR REPLACE FUNCTION public.caracteristiques_txt(g public.gabarits) RETURNS text AS $$
   SELECT g.caracteristiques::text;
 $$ LANGUAGE sql IMMUTABLE;
 
-GRANT EXECUTE ON FUNCTION public.caracteristiques_txt(public.gabarits) TO divagil, agent, administrateur, lecteur;
+REVOKE EXECUTE ON FUNCTION public.caracteristiques_txt(public.gabarits) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.caracteristiques_txt(public.gabarits) TO agent, administrateur, lecteur;
 
 -- Vues et Permissions
 CREATE OR REPLACE VIEW public.vue_mobiliers_recherche AS
 SELECT m.*, g.nom_descriptif AS gabarit_nom, g.categorie AS gabarit_categorie, g.caracteristiques::text AS gabarit_json_txt, g.photo_base64 AS gabarit_photo, s.libelle AS structure_libelle, l.nom AS lieu_nom
 FROM public.mobiliers m JOIN public.gabarits g ON m.gabarit_id = g.id JOIN public.structures s ON m.code_sages = s.code_sages JOIN public.lieux l ON m.lieu_id = l.id;
 
-GRANT SELECT ON public.vue_mobiliers_recherche TO divagil, agent, administrateur, lecteur;
+-- P1 (1.0.4) : pas de divagil (anonyme) — la vue expose tout l'inventaire.
+GRANT SELECT ON public.vue_mobiliers_recherche TO agent, administrateur, lecteur;
 
 -- divagil peut basculer (SET ROLE) vers le rôle porté par le JWT, sans en hériter les droits.
 GRANT agent TO divagil WITH INHERIT FALSE, SET TRUE;
@@ -163,7 +168,10 @@ GRANT USAGE ON SCHEMA public TO divagil, agent, administrateur, lecteur;
 GRANT SELECT ON ALL TABLES IN SCHEMA public TO lecteur;
 
 -- Droits de l'Agent (Consultation et Modification partielle uniquement)
-GRANT SELECT, UPDATE ON TABLE public.mobiliers TO agent;
+-- P2 (1.0.4) : UPDATE limité aux colonnes des menus (édition, scan, import).
+-- id_metier (étiquette QR), uuid et date_saisie restent non modifiables par un agent.
+GRANT SELECT ON TABLE public.mobiliers TO agent;
+GRANT UPDATE (gabarit_id, code_sages, lieu_id, statut, remarques) ON TABLE public.mobiliers TO agent;
 GRANT SELECT ON TABLE public.gabarits, public.lieux, public.structures TO agent;
 -- (On supprime l'accès à la séquence seq_mobilier_id qui ne sert qu'à la création)
 
@@ -232,6 +240,9 @@ BEGIN
     BEGIN v_user := current_setting('request.jwt.claims', true)::json->>'email'; EXCEPTION WHEN OTHERS THEN v_user := 'Système'; END;
     IF TG_OP = 'INSERT' THEN INSERT INTO public.audit_logs (utilisateur, action, id_metier, details) VALUES (v_user, 'CRÉATION', NEW.id_metier, 'Nouvel équipement intégré au parc.'); RETURN NEW;
     ELSIF TG_OP = 'UPDATE' THEN
+        -- P2 (1.0.4) : traçage des colonnes sensibles (id_metier = étiquette QR, date_saisie).
+        IF OLD.id_metier IS DISTINCT FROM NEW.id_metier THEN v_details := v_details || 'Identifiant métier : ' || COALESCE(OLD.id_metier, 'Aucun') || ' -> ' || COALESCE(NEW.id_metier, 'Aucun') || '. '; END IF;
+        IF OLD.date_saisie IS DISTINCT FROM NEW.date_saisie THEN v_details := v_details || 'Date de saisie modifiée (' || COALESCE(OLD.date_saisie::text, 'N/A') || ' -> ' || COALESCE(NEW.date_saisie::text, 'N/A') || '). '; END IF;
         IF OLD.code_sages IS DISTINCT FROM NEW.code_sages THEN v_details := v_details || 'Affectation : ' || COALESCE(OLD.code_sages, 'Aucune') || ' -> ' || COALESCE(NEW.code_sages, 'Aucune') || '. '; END IF;
         IF OLD.lieu_id IS DISTINCT FROM NEW.lieu_id THEN v_details := v_details || 'Lieu physique modifié (Nouvel ID Lieu : ' || COALESCE(NEW.lieu_id::text, 'Aucun') || '). '; END IF;
         IF OLD.statut IS DISTINCT FROM NEW.statut THEN v_details := v_details || 'Statut : ' || COALESCE(OLD.statut::text, 'N/A') || ' -> ' || COALESCE(NEW.statut::text, 'N/A') || '. '; END IF;
@@ -407,3 +418,17 @@ INSERT INTO public.parametres (cle, valeur) VALUES
 GRANT SELECT ON public.parametres TO divagil, agent, administrateur, lecteur;
 -- Seuls les administrateurs peuvent modifier ces valeurs
 GRANT UPDATE ON public.parametres TO administrateur;
+
+-- =============================================================================
+-- P5 (1.0.4) : réduire la surface d'API
+-- =============================================================================
+-- PostgREST expose toute fonction exécutable du schéma public. Les fonctions des
+-- extensions (pgcrypto : gen_salt, armor/dearmor, pgp_* ; pg_trgm : show_trgm,
+-- show_limit…) sont exécutables par PUBLIC par défaut et apparaissaient dans
+-- l'API. On retire EXECUTE à PUBLIC sur TOUTES les fonctions : les RPC de
+-- l'application conservent leurs droits accordés explicitement par rôle
+-- ci-dessus (login, me, logout, get_filtres_disponibles, caracteristiques_txt,
+-- creer_utilisateur, reinitialiser_mdp) ; les fonctions internes et de
+-- déclencheur s'exécutent dans le contexte de leur propriétaire (postgres) et
+-- ne sont pas affectées.
+REVOKE EXECUTE ON ALL FUNCTIONS IN SCHEMA public FROM PUBLIC;

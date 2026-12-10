@@ -2,7 +2,7 @@
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
   "serialNumber": "urn:uuid:af92c254-96eb-43d0-87ad-05e708fae4f2",
-  "version": 2,
+  "version": 3,
   "metadata": {
     "timestamp": "2026-12-10T00:00:00Z",
     "lifecycles": [
@@ -42,17 +42,21 @@
       {
         "name": "trace:release-2026-11-19",
         "value": "Release de sécurité : trace-server 1.0.3, trace-zebra-printer 1.0.2 (autres paquets inchangés). Versions Debian de postgresql-17 (17.12-0+deb13u1), nginx (1.26.3-3+deb13u11) et python3.13 (3.13.5-2+deb13u5) relevées sur trixie-security le 19/11/2026 (qa.debian.org/madison) et imposées par les Depends versionnés. Vulnérabilités des paquets Debian vérifiées par OSV.dev (écosystème Debian:13) le 19/11/2026 : aucun autre correctif publié pour trixie, les CVE restantes sont non corrigées en amont Debian (no-dsa / unimportant)."
+      },
+      {
+        "name": "trace:release-2026-12-10",
+        "value": "Release de securite trace-server 1.0.4 (audit boite blanche du 10/12/2026). P1/TRACE-2026-004 (lecture anonyme de l'inventaire) et P2/TRACE-2026-005 (falsification id_metier/date_saisie par un agent) corriges. Durcissements : postinst sans DROP DATABASE (mode deduit de la seule existence de la base) + schema charge avec ON_ERROR_STOP + webroot en root:root lecture seule (P3) ; en-tetes Nginx HSTS/CSP/X-Frame-Options/X-Content-Type-Options/Referrer-Policy (P4) ; REVOKE EXECUTE ... FROM PUBLIC masquant les fonctions pgcrypto/pg_trgm de l'API (P5). Verifie sur la VM de reference le 10/12/2026. Versions Debian inchangees depuis la release du 19/11/2026."
       }
     ]
   },
   "components": [
     {
       "type": "application",
-      "bom-ref": "trace:trace-server@1.0.3",
+      "bom-ref": "trace:trace-server@1.0.4",
       "name": "trace-server",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "description": "Paquet principal : PostgreSQL, Nginx, API PostgREST, catalogue applicatif, anti-bruteforce Fail2Ban. 1.0.3 (19/11/2026) : role anonyme divagil NOINHERIT (TRACE-2026-001), postinst sans DROP DATABASE en mise a jour + migrations (TRACE-2026-002), fichiers root:root (TRACE-2026-003), retrait de utils/archives/ (jsPDF 2.5.1), Depends minimales postgresql-17/nginx corrigees.",
-      "purl": "pkg:deb/trace/trace-server@1.0.3?arch=all",
+      "purl": "pkg:deb/trace/trace-server@1.0.4?arch=all",
       "properties": [
         {
           "name": "trace:architecture",
@@ -10817,7 +10821,7 @@
       "description": "Le role anonyme PostgREST divagil heritait (INHERIT) des roles agent/administrateur/lecteur : toute requete sans jeton sur /api/ s'executait avec les droits administrateur (lecture des haches de mots de passe, creation de comptes administrateur, lecture du journal d'audit, suppression de mobilier).",
       "affects": [
         {
-          "ref": "trace:trace-server@1.0.3",
+          "ref": "trace:trace-server@1.0.4",
           "versions": [
             {
               "range": "vers:deb/<1.0.3",
@@ -10857,7 +10861,7 @@
       "description": "Le postinst de trace-server supprimait et recreait la base parc_mobilier (DROP DATABASE) a chaque execution, y compris lors d'une mise a jour ou d'un dpkg-reconfigure : perte totale des donnees, regeneration des secrets et du certificat.",
       "affects": [
         {
-          "ref": "trace:trace-server@1.0.3",
+          "ref": "trace:trace-server@1.0.4",
           "versions": [
             {
               "range": "vers:deb/<1.0.3",
@@ -10897,7 +10901,7 @@
       "description": "Les fichiers de trace-server etaient livres avec l'uid/gid du poste de build (1000) : sur la cible, l'utilisateur d'uid 1000 pouvait modifier le service systemd trace-api, le binaire postgrest, la configuration nginx et les scripts de sauvegarde (elevation de privileges).",
       "affects": [
         {
-          "ref": "trace:trace-server@1.0.3",
+          "ref": "trace:trace-server@1.0.4",
           "versions": [
             {
               "range": "vers:deb/<1.0.3",
@@ -11518,6 +11522,86 @@
       },
       "recommendation": "Corrige - jsPDF 4.2.1 vendorise depuis le 20/08/2026 (trace-server 1.0.2).",
       "updated": "2026-08-20T00:00:00Z"
+    },
+    {
+      "bom-ref": "TRACE-2026-004",
+      "id": "TRACE-2026-004",
+      "source": {
+        "name": "TRACE"
+      },
+      "ratings": [
+        {
+          "severity": "high",
+          "method": "other"
+        }
+      ],
+      "cwes": [
+        284,
+        639
+      ],
+      "description": "Lecture anonyme de l'inventaire complet : le role de connexion divagil disposait de SELECT sur la vue vue_mobiliers_recherche et de EXECUTE (via PUBLIC) sur get_filtres_disponibles et caracteristiques_txt. Une requete sans jeton sur /api/vue_mobiliers_recherche ou /api/rpc/get_filtres_disponibles renvoyait identifiants metier, lieux, statuts et facettes de tout le parc.",
+      "affects": [
+        {
+          "ref": "trace:trace-server@1.0.4",
+          "versions": [
+            {
+              "range": "vers:deb/<1.0.4",
+              "status": "affected"
+            },
+            {
+              "version": "1.0.4",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "state": "resolved",
+        "response": [
+          "update"
+        ],
+        "detail": "Corrige en 1.0.4 : REVOKE SELECT sur la vue a divagil ; REVOKE EXECUTE sur get_filtres_disponibles et caracteristiques_txt a PUBLIC et divagil, GRANT limite a agent/administrateur/lecteur. Migration /usr/share/trace/migrations/1.0.4.sql. Verifie le 10/12/2026 sur la VM de reference (acces anonyme = HTTP 401, /parametres reste accessible pour l'ecran de connexion)."
+      }
+    },
+    {
+      "bom-ref": "TRACE-2026-005",
+      "id": "TRACE-2026-005",
+      "source": {
+        "name": "TRACE"
+      },
+      "ratings": [
+        {
+          "severity": "medium",
+          "method": "other"
+        }
+      ],
+      "cwes": [
+        285,
+        345
+      ],
+      "description": "Falsification par un agent : le role agent disposait de UPDATE sur toute la table mobiliers, lui permettant de renommer l'identifiant metier (id_metier, lie a l'etiquette QR) et d'antidater date_saisie, sans trace dans le journal d'audit (ces deux colonnes n'etaient pas journalisees par log_mobilier_action).",
+      "affects": [
+        {
+          "ref": "trace:trace-server@1.0.4",
+          "versions": [
+            {
+              "range": "vers:deb/<1.0.4",
+              "status": "affected"
+            },
+            {
+              "version": "1.0.4",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "state": "resolved",
+        "response": [
+          "update"
+        ],
+        "detail": "Corrige en 1.0.4 : droit de l'agent ramene a UPDATE(gabarit_id, code_sages, lieu_id, statut, remarques) ; journalisation de id_metier et date_saisie ajoutee a log_mobilier_action. Migration 1.0.4.sql. Verifie le 10/12/2026 : agent PATCH id_metier/date_saisie = HTTP 403, reaffectation statut/lieu unitaire et de masse conservee, renommage par administrateur desormais journalise."
+      }
     }
   ]
 }

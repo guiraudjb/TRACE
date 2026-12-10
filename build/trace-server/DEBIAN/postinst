@@ -61,33 +61,40 @@ echo "Initialisation de la base de données..."
 PG_VERSION=$(pg_lsclusters -h 2>/dev/null | awk 'NR==1{print $1}')
 pg_ctlcluster "${PG_VERSION:-17}" main start || systemctl start postgresql || true
 
-# Mise à jour : la base et /etc/trace-api.conf existent déjà -> on les conserve.
-# (Jusqu'en 1.0.2, chaque exécution du postinst supprimait et recréait la base.)
-MODE="installation"
-if [ "$1" = "configure" ] && [ -n "$ANCIENNE_VERSION" ] && [ -f /etc/trace-api.conf ] \
-   && sudo -u postgres psql -tAc "SELECT 1 FROM pg_database WHERE datname = '$DB_NAME'" 2>/dev/null | grep -q 1; then
+# P3 (1.0.4) : le mode dépend de la SEULE existence de la base. Une base présente
+# n'est JAMAIS supprimée, même si /etc/trace-api.conf a disparu ou si la version
+# précédente est inconnue (jusqu'en 1.0.3, un conf manquant renvoyait en mode
+# installation, donc DROP DATABASE = perte de données).
+if sudo -u postgres psql -tAc "SELECT 1 FROM pg_database WHERE datname = '$DB_NAME'" 2>/dev/null | grep -q 1; then
     MODE="mise_a_jour"
+else
+    MODE="installation"
 fi
 echo "Mode : $MODE${ANCIENNE_VERSION:+ (version précédente : $ANCIENNE_VERSION)}"
 
 if [ "$MODE" = "mise_a_jour" ]; then
-    SAUVEGARDE="/var/backups/trace/parc_mobilier-avant-maj-depuis-${ANCIENNE_VERSION}-$(date +%Y%m%d-%H%M%S).dump"
+    [ -f /etc/trace-api.conf ] || echo "ATTENTION : base présente mais /etc/trace-api.conf absent — l'API ne redémarrera pas tant que ce fichier (secrets) n'est pas restauré. La base est conservée intacte."
+    SAUVEGARDE="/var/backups/trace/parc_mobilier-avant-maj-depuis-${ANCIENNE_VERSION:-inconnue}-$(date +%Y%m%d-%H%M%S).dump"
     echo "Sauvegarde préalable de la base : $SAUVEGARDE"
     install -d -m 700 -o postgres -g postgres /var/backups/trace
     sudo -u postgres pg_dump -Fc -f "$SAUVEGARDE" "$DB_NAME"
 
-    echo "Application des migrations de schéma..."
-    for MIGRATION in $(ls "$MIGRATIONS_DIR"/*.sql 2>/dev/null | sort -V); do
-        VERSION_MIGRATION=$(basename "$MIGRATION" .sql)
-        if dpkg --compare-versions "$ANCIENNE_VERSION" lt "$VERSION_MIGRATION"; then
-            echo "  -> migration $VERSION_MIGRATION"
-            sudo -u postgres psql -v ON_ERROR_STOP=1 -q -d "$DB_NAME" -f "$MIGRATION"
-        fi
-    done
+    if [ -n "$ANCIENNE_VERSION" ]; then
+        echo "Application des migrations de schéma..."
+        for MIGRATION in $(ls "$MIGRATIONS_DIR"/*.sql 2>/dev/null | sort -V); do
+            VERSION_MIGRATION=$(basename "$MIGRATION" .sql)
+            if dpkg --compare-versions "$ANCIENNE_VERSION" lt "$VERSION_MIGRATION"; then
+                echo "  -> migration $VERSION_MIGRATION"
+                sudo -u postgres psql -v ON_ERROR_STOP=1 -q -d "$DB_NAME" -f "$MIGRATION"
+            fi
+        done
+    else
+        echo "Version précédente inconnue : migrations non rejouées (base conservée). Vérifier manuellement le schéma si besoin."
+    fi
 else
 
-sudo -u postgres psql -c "SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = '$DB_NAME' AND pid <> pg_backend_pid();" > /dev/null 2>&1 || true
-sudo -u postgres psql -c "DROP DATABASE IF EXISTS $DB_NAME;"
+# P3 (1.0.4) : branche atteinte uniquement si la base est ABSENTE (voir MODE ci-dessus).
+# Aucun DROP DATABASE : on ne détruit jamais de données existantes.
 sudo -u postgres psql -c "CREATE DATABASE $DB_NAME;"
 
 TMP_SCHEMA=$(mktemp)
@@ -98,7 +105,9 @@ sed -i "s/__ADMIN_EMAIL__/$ADMIN_EMAIL/g" "$TMP_SCHEMA"
 sed -i "s/__ADMIN_PASS__/$ADMIN_PASS/g" "$TMP_SCHEMA"
 
 echo "Création des tables et fonctions..."
-sudo -u postgres psql -d "$DB_NAME" < "$TMP_SCHEMA"
+# P3 (1.0.4) : ON_ERROR_STOP — une erreur de schéma fait échouer l'installation
+# au lieu de laisser une base à moitié créée passer pour « réussie ».
+sudo -u postgres psql -v ON_ERROR_STOP=1 -d "$DB_NAME" < "$TMP_SCHEMA"
 rm -f "$TMP_SCHEMA"
 
 # ==============================================================================
@@ -155,8 +164,12 @@ chmod 644 "$SSL_DIR/trace.crt"
 chmod 755 "$SSL_DIR"
 
 echo "Application des droits sur le dossier Web..."
-chmod -R 755 "$WEB_ROOT"
-chown -R www-data:www-data "$WEB_ROOT"
+# P3 (1.0.4) : fichiers servis en lecture seule, propriété root. Nginx (www-data)
+# n'a besoin que de lire ; empêche les processus www-data (nginx, postgrest,
+# microservice d'impression) de réécrire app.js ou index.html.
+chown -R root:root "$WEB_ROOT"
+find "$WEB_ROOT" -type d -exec chmod 755 {} \;
+find "$WEB_ROOT" -type f -exec chmod 644 {} \;
 
 ln -sf /etc/nginx/sites-available/trace /etc/nginx/sites-enabled/trace || true
 rm -f /etc/nginx/sites-enabled/default || true
