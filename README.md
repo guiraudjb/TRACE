@@ -1,8 +1,8 @@
-# mobiTrace — Traçabilité, Réemploi et Affectation Circulaire des Équipements
+# TRACE — Traçabilité, Réemploi et Affectation Circulaire des Équipements
 
-**mobiTrace** est une application souveraine développée initialement par et pour la Direction Générale des Finances Publiques (DGFiP). Elle modernise, fluidifie et sécurise la gestion du parc mobilier de l'administration, de son intégration au catalogue jusqu'à sa réaffectation ou sa mise au rebut.
+**TRACE** est une application souveraine développée initialement par et pour la Direction Générale des Finances Publiques (DGFiP). Elle modernise, fluidifie et sécurise la gestion du parc mobilier de l'administration, de son intégration au catalogue jusqu'à sa réaffectation ou sa mise au rebut.
 
-Dans une démarche d'écoresponsabilité et d'économie circulaire, mobiTrace simplifie le suivi physique des équipements à l'aide de QR Codes et d'une application satellite nomade fonctionnant hors-ligne.
+Dans une démarche d'écoresponsabilité et d'économie circulaire, TRACE simplifie le suivi physique des équipements à l'aide de QR Codes et d'une application satellite nomade fonctionnant hors-ligne.
 
 ---
 
@@ -13,7 +13,7 @@ Dans une démarche d'écoresponsabilité et d'économie circulaire, mobiTrace si
 - **Catalogue national standardisé :** Gestion des gabarits selon une charte de nommage stricte et un constructeur dynamique de caractéristiques (stockées en JSONB).
 - **Outillage administratif :** Génération native de planches de QR codes prêtes à l'impression et création de Procès-Verbaux de mise au rebut (PDF) générés côté client.
 - **Impression d'étiquettes Zebra :** Impression directe d'étiquettes ZPL sur imprimantes Zebra via un microservice dédié, accessible depuis l'interface web.
-- **mobiTrace-SCAN (Application Satellite) :** Progressive Web App (PWA) pour les agents sur le terrain, permettant de scanner le matériel en totale autonomie, même hors réseau (caves, archives).
+- **TRACE-SCAN (Application Satellite) :** Progressive Web App (PWA) pour les agents sur le terrain, permettant de scanner le matériel en totale autonomie, même hors réseau (caves, archives).
 
 ---
 
@@ -54,7 +54,7 @@ Paquet tout-en-un qui déploie et configure automatiquement l'intégralité de l
 - Tâches Cron : sauvegarde quotidienne vers `/mnt/savetrace` (02h00 et 13h00) et purge des logs Nginx
 
 ```bash
-sudo apt install ./trace-server_1.0.3_all.deb
+sudo apt install ./trace-server_1.0.6_all.deb
 ```
 
 A l'issue de l'installation, les identifiants du compte administrateur initial sont affichés dans le terminal.
@@ -63,7 +63,7 @@ A l'issue de l'installation, les identifiants du compte administrateur initial s
 
 ```bash
 sudo apt update && sudo apt upgrade
-sudo apt install ./trace-server_1.0.3_all.deb ./trace-zebra-printer_1.0.2_all.deb
+sudo apt install ./trace-server_1.0.6_all.deb ./trace-zebra-printer_1.0.2_all.deb
 ```
 
 > ⚠️ Les versions **1.0.0 à 1.0.2** recréaient la base à chaque exécution du `postinst`. La mise à jour vers la 1.0.3 est sûre (c'est le `postinst` de la 1.0.3 qui s'exécute), mais faites tout de même une sauvegarde manuelle (`trace_backup.sh`) avant.
@@ -81,7 +81,7 @@ A installer sur une **machine distincte** qui servira de cible pour l'externalis
 - Droits restrictifs (`chmod 700`, propriétaire `nobody:nogroup`)
 
 ```bash
-sudo apt install ./trace-backup-server_1.0.0_all.deb
+sudo apt install ./trace-backup-server_1.0.1_all.deb
 ```
 
 ---
@@ -97,7 +97,7 @@ A installer sur le **serveur TRACE** après `trace-backup-server`. Configure le 
 - Chemin NFS configurable via debconf (défaut : `192.168.1.40:/var/nfs/backupTRACE`)
 
 ```bash
-sudo apt install ./trace-backup-client_1.0.0_all.deb
+sudo apt install ./trace-backup-client_1.0.1_all.deb
 ```
 
 ---
@@ -140,14 +140,14 @@ A installer sur le **serveur NFS** (`trace-backup-server`). Surveille la bonne r
 
 | Situation | Objet du mail |
 |---|---|
-| 2 sauvegardes ou plus | `[OK] Rapport de sauvegarde mobiTrace` |
-| 1 seule sauvegarde | `[AVERTISSEMENT] Sauvegarde mobiTrace incomplète` |
-| Aucune sauvegarde | `[ALERTE CRITIQUE] Echec des sauvegardes mobiTrace` |
+| 2 sauvegardes ou plus | `[OK] Rapport de sauvegarde TRACE` |
+| 1 seule sauvegarde | `[AVERTISSEMENT] Sauvegarde TRACE incomplète` |
+| Aucune sauvegarde | `[ALERTE CRITIQUE] Echec des sauvegardes TRACE` |
 
 - Destinataires et relais SMTP configurables via debconf (défaut : `equipe.support@dgfip.finances.gouv.fr`)
 
 ```bash
-sudo apt install ./trace-backup-server-survey_1.0.0_all.deb
+sudo apt install ./trace-backup-server-survey_1.0.1_all.deb
 ```
 
 ---
@@ -181,6 +181,8 @@ Les dumps sont produits automatiquement par `trace-server` deux fois par jour :
 sudo /usr/local/bin/trace_restore.sh
 ```
 
+> Depuis la **1.0.6**, après avoir restauré un dump, le script rejoue automatiquement les migrations de `/usr/share/trace/migrations/` (opérations idempotentes) puis resynchronise le secret JWT. Une sauvegarde ancienne est ainsi réalignée sur l'état de sécurité de la version installée, sans réintroduire de correctif au niveau base.
+
 ---
 
 ## Utilitaires front-end (`utils/`)
@@ -199,7 +201,7 @@ Le dossier `utils/` embarqué dans `trace-server` fournit des outils HTML autono
 
 ## Politique de sécurité et BOM
 
-mobiTrace maintient un "Bill of Materials" (BOM) strict pour sa veille de sécurité. La surface d'attaque est minimisée par l'absence de framework applicatif côté serveur.
+TRACE maintient un "Bill of Materials" (BOM) strict pour sa veille de sécurité. La surface d'attaque est minimisée par l'absence de framework applicatif côté serveur.
 
 - **XSS :** désinfection systématique des saisies via `escapeHTML()` dans `app.js`
 - **Authentification :** stateless par JWT (généré à l'installation, stocké dans cookie `HttpOnly`)

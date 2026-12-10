@@ -1,5 +1,5 @@
 """
-Génération du document PDF : Plan de Continuité Informatique (PCI) — mobiTrace / DGFiP
+Génération du document PDF : Plan de Continuité Informatique (PCI) — TRACE / DGFiP
 Polices : DejaVu (Unicode TTF) pour la gestion des caractères français et symboles
 """
 from pathlib import Path
@@ -53,7 +53,7 @@ class PDF(FPDF):
         self.set_y(2)
         self.set_font("Sans", "B", 8.5)
         self.set_text_color(*WHITE)
-        self.cell(0, 9, "mobiTrace — Document confidentiel interne", align="C")
+        self.cell(0, 9, "TRACE — Document confidentiel interne", align="C")
         self.set_text_color(*BLACK)
         self.set_y(20)
 
@@ -65,7 +65,7 @@ class PDF(FPDF):
         self.set_text_color(*WHITE)
         self.cell(
             0, 13,
-            f"PCI — Plan de Continuité Informatique mobiTrace  |  "
+            f"PCI — Plan de Continuité Informatique TRACE  |  "
             f"Édité le {TODAY}  |  Page {self.page_no()}",
             align="C",
         )
@@ -170,8 +170,8 @@ class PDF(FPDF):
 # =============================================================================
 
 pdf = PDF()
-pdf.set_title("Plan de Continuité Informatique — mobiTrace")
-pdf.set_author("mobiTrace / DGFiP")
+pdf.set_title("Plan de Continuité Informatique — TRACE")
+pdf.set_author("TRACE / DGFiP")
 
 # ─────────────────────────────────────────────────────────────────────────────
 # PAGE DE TITRE
@@ -188,7 +188,7 @@ pdf.ln(7)
 
 pdf.set_font("Sans", "B", 22)
 pdf.set_text_color(*BLUE_DARK)
-pdf.cell(0, 12, "mobiTrace", align="C", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+pdf.cell(0, 12, "TRACE", align="C", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
 pdf.set_font("Sans", "B", 15)
 pdf.cell(0, 9, "Plan de Continuité Informatique", align="C",
          new_x=XPos.LMARGIN, new_y=YPos.NEXT)
@@ -206,7 +206,7 @@ meta = [
     ("Référence",  "TRACE-PCI-2026"),
     ("Version",    "1.0"),
     ("Date",       TODAY),
-    ("Auteur",     "Équipe technique mobiTrace / DGFiP"),
+    ("Auteur",     "Équipe technique TRACE / DGFiP"),
 ]
 cw = [52, CONTENT_W - 52]
 for label, val in meta:
@@ -228,7 +228,7 @@ pdf.cell(CONTENT_W, 7, "  Résumé exécutif", border="LTR", fill=True,
          new_x=XPos.LMARGIN, new_y=YPos.NEXT)
 pdf.set_font("Sans", "", 8.8)
 resume = (
-    "Ce document constitue le Plan de Continuité Informatique (PCI) de mobiTrace, "
+    "Ce document constitue le Plan de Continuité Informatique (PCI) de TRACE, "
     "application souveraine de gestion d'inventaire mobilier de la DGFiP. "
     "Il décrit l'architecture de référence, les procédures de surveillance et de détection "
     "d'incidents, les modes dégradés, les séquences de redémarrage des services et le "
@@ -580,7 +580,7 @@ w3d = [54, 74, CONTENT_W - 54 - 74]
 pdf.table_row(["Rôle", "Contact", "Disponibilité"], w3d,
               header=True, fill_color=BLUE_DARK)
 rows_contacts = [
-    ("Support technique mobiTrace",   "equipe.support@dgfip.finances.gouv.fr", "Heures ouvrées"),
+    ("Support technique TRACE",   "equipe.support@dgfip.finances.gouv.fr", "Heures ouvrées"),
     ("Responsable PCA",               "À compléter",                            "H24 si PCA activé"),
     ("RSSI DGFiP",                    "À compléter",                            "H24 si incident SSI"),
     ("Astreinte infrastructure DGFiP","À compléter",                            "H24"),
@@ -592,7 +592,7 @@ pdf.ln(2)
 
 pdf.h2("5.2  Commandes de diagnostic rapide")
 pdf.code(
-    "# Statut global de tous les services mobiTrace\n"
+    "# Statut global de tous les services TRACE\n"
     "systemctl status nginx trace-api postgresql fail2ban mobitrace-print 2>/dev/null\n"
     "\n"
     "# Test fonctionnel (réponse attendue : 200 OK ou 401 si non connecté)\n"
@@ -636,7 +636,7 @@ for i, row in enumerate(rows_decision):
 
 pdf.ln(3)
 pdf.note(
-    "Document généré automatiquement par generate_pci_pdf.py (dépôt mobiTrace). "
+    "Document généré automatiquement par generate_pci_pdf.py (dépôt TRACE). "
     "Pour toute question : equipe.support@dgfip.finances.gouv.fr",
     color=GREY_LIGHT
 )

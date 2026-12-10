@@ -1,5 +1,5 @@
 """
-Génération du document PDF : Feuille de route protection post-quantique — mobiTrace
+Génération du document PDF : Feuille de route protection post-quantique — TRACE
 Polices : DejaVu (Unicode TTF) pour la gestion des caractères français et symboles
 """
 from pathlib import Path
@@ -52,7 +52,7 @@ class PDF(FPDF):
         self.set_y(2)
         self.set_font("Sans", "B", 8.5)
         self.set_text_color(*WHITE)
-        self.cell(0, 9, "mobiTrace — Document confidentiel interne", align="C")
+        self.cell(0, 9, "TRACE — Document confidentiel interne", align="C")
         self.set_text_color(*BLACK)
         self.set_y(20)
 
@@ -64,7 +64,7 @@ class PDF(FPDF):
         self.set_text_color(*WHITE)
         self.cell(
             0, 13,
-            f"Feuille de route — Protection post-quantique mobiTrace  |  "
+            f"Feuille de route — Protection post-quantique TRACE  |  "
             f"Édité le {TODAY}  |  Page {self.page_no()}",
             align="C",
         )
@@ -190,8 +190,8 @@ class PDF(FPDF):
 # =============================================================================
 
 pdf = PDF()
-pdf.set_title("Feuille de route — Protection post-quantique mobiTrace")
-pdf.set_author("mobiTrace / DGFiP")
+pdf.set_title("Feuille de route — Protection post-quantique TRACE")
+pdf.set_author("TRACE / DGFiP")
 
 # ─────────────────────────────────────────────────────────────────────────────
 # PAGE DE TITRE
@@ -208,7 +208,7 @@ pdf.ln(7)
 
 pdf.set_font("Sans", "B", 22)
 pdf.set_text_color(*BLUE_DARK)
-pdf.cell(0, 12, "mobiTrace", align="C", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+pdf.cell(0, 12, "TRACE", align="C", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
 pdf.set_font("Sans", "B", 15)
 pdf.cell(0, 9, "Feuille de route", align="C",
          new_x=XPos.LMARGIN, new_y=YPos.NEXT)
@@ -226,7 +226,7 @@ meta = [
     ("Référence",  "TRACE-SEC-PQC-2026"),
     ("Version",              "1.0"),
     ("Date",                 TODAY),
-    ("Auteur",               "Équipe technique mobiTrace / DGFiP"),
+    ("Auteur",               "Équipe technique TRACE / DGFiP"),
 ]
 cw = [52, CONTENT_W - 52]
 for label, val in meta:
@@ -248,7 +248,7 @@ pdf.cell(CONTENT_W, 7, "  Résumé exécutif", border="LTR", fill=True,
          new_x=XPos.LMARGIN, new_y=YPos.NEXT)
 pdf.set_font("Sans", "", 8.8)
 resume = (
-    "Ce document définit la stratégie de migration de mobiTrace vers une cryptographie "
+    "Ce document définit la stratégie de migration de TRACE vers une cryptographie "
     "résistante aux ordinateurs quantiques, conformément aux standards NIST FIPS 203/204/205 "
     "publiés en août 2024.\n\n"
     "La menace principale est le paradigme « Harvest Now, Decrypt Later » (HNDL) : un "
@@ -320,7 +320,7 @@ pdf.note(
     "algorithmes est ultérieurement compromis."
 )
 
-pdf.h2("1.3  Inventaire cryptographique de mobiTrace")
+pdf.h2("1.3  Inventaire cryptographique de TRACE")
 pdf.ln(1)
 
 w_inv = [38, 40, 50, CONTENT_W - 38 - 40 - 50]
@@ -667,7 +667,7 @@ for ref in refs:
 
 pdf.ln(3)
 pdf.note(
-    "Document généré automatiquement par generate_pq_roadmap_pdf.py (dépôt mobiTrace). "
+    "Document généré automatiquement par generate_pq_roadmap_pdf.py (dépôt TRACE). "
     "Pour toute question : équipe technique DGFiP.",
     color=GREY_LIGHT
 )

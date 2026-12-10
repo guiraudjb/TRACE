@@ -1,5 +1,5 @@
 """
-Génération du document PDF : Plan de Continuité d'Activité (PCA) — mobiTrace / DGFiP
+Génération du document PDF : Plan de Continuité d'Activité (PCA) — TRACE / DGFiP
 Polices : DejaVu (Unicode TTF) pour la gestion des caractères français et symboles
 """
 from pathlib import Path
@@ -49,7 +49,7 @@ class PDF(FPDF):
         self.set_y(2)
         self.set_font("Sans", "B", 8.5)
         self.set_text_color(*WHITE)
-        self.cell(0, 9, "mobiTrace — Document confidentiel interne", align="C")
+        self.cell(0, 9, "TRACE — Document confidentiel interne", align="C")
         self.set_text_color(*BLACK)
         self.set_y(20)
 
@@ -61,7 +61,7 @@ class PDF(FPDF):
         self.set_text_color(*WHITE)
         self.cell(
             0, 13,
-            f"PCA — Plan de Continuité d'Activité mobiTrace  |  "
+            f"PCA — Plan de Continuité d'Activité TRACE  |  "
             f"Édité le {TODAY}  |  Page {self.page_no()}",
             align="C",
         )
@@ -150,8 +150,8 @@ class PDF(FPDF):
 # =============================================================================
 
 pdf = PDF()
-pdf.set_title("Plan de Continuité d'Activité — mobiTrace")
-pdf.set_author("mobiTrace / DGFiP")
+pdf.set_title("Plan de Continuité d'Activité — TRACE")
+pdf.set_author("TRACE / DGFiP")
 
 # ─────────────────────────────────────────────────────────────────────────────
 # PAGE DE TITRE
@@ -168,7 +168,7 @@ pdf.ln(7)
 
 pdf.set_font("Sans", "B", 22)
 pdf.set_text_color(*BLUE_DARK)
-pdf.cell(0, 12, "mobiTrace", align="C", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+pdf.cell(0, 12, "TRACE", align="C", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
 pdf.set_font("Sans", "B", 15)
 pdf.cell(0, 9, "Plan de Continuité d'Activité", align="C",
          new_x=XPos.LMARGIN, new_y=YPos.NEXT)
@@ -186,7 +186,7 @@ meta = [
     ("Référence",  "TRACE-PCA-2026"),
     ("Version",    "1.0"),
     ("Date",       TODAY),
-    ("Auteur",     "Équipe technique mobiTrace / DGFiP"),
+    ("Auteur",     "Équipe technique TRACE / DGFiP"),
 ]
 cw = [52, CONTENT_W - 52]
 for label, val in meta:
@@ -209,11 +209,11 @@ pdf.set_font("Sans", "", 8.8)
 resume = (
     "Ce document définit les mesures organisationnelles et techniques permettant de maintenir "
     "la gestion du parc mobilier DGFiP en cas d'indisponibilité partielle ou totale de "
-    "mobiTrace. Il établit les procédures de mode dégradé, l'organisation de crise et les "
+    "TRACE. Il établit les procédures de mode dégradé, l'organisation de crise et les "
     "délais d'intervention.\n\n"
     "Objectifs : RTO = 4 heures (remise en service maximale), RPO = 12 heures (perte de données "
     "maximale tolérée), MTPD = 48 heures (durée maximale de perturbation tolérable). "
-    "mobiTrace étant une application de gestion d'inventaire mobilier non critique opérationnel, "
+    "TRACE étant une application de gestion d'inventaire mobilier non critique opérationnel, "
     "une indisponibilité temporaire est couverte par des procédures manuelles de substitution."
 )
 pdf.set_x(MARGIN_L)
@@ -246,7 +246,7 @@ pdf.h2("1.1  Objet du document")
 pdf.body(
     "Le Plan de Continuité d'Activité (PCA) définit les mesures organisationnelles et "
     "techniques permettant de maintenir ou de reprendre les activités de gestion du parc "
-    "mobilier DGFiP en cas d'indisponibilité partielle ou totale de mobiTrace. "
+    "mobilier DGFiP en cas d'indisponibilité partielle ou totale de TRACE. "
     "Il est complémentaire du Plan de Continuité Informatique (PCI) qui couvre les "
     "procédures techniques de maintien des services, et du Plan de Reprise d'Activité (PRA) "
     "qui définit les procédures de restauration après sinistre majeur."
@@ -281,7 +281,7 @@ pdf.body("Activités couvertes par ce PCA :")
 pdf.bullet("Gestion de l'inventaire mobilier (consultation, saisie, modification de statut)")
 pdf.bullet("Génération de QR codes et étiquettes Zebra")
 pdf.bullet("Exports CSV et procès-verbaux de mise au rebut (PDF côté client)")
-pdf.bullet("Application satellite mobiTrace-SCAN (PWA agents de terrain)")
+pdf.bullet("Application satellite TRACE-SCAN (PWA agents de terrain)")
 pdf.ln(1)
 pdf.body("Hors périmètre (couverts par d'autres plans DGFiP) :")
 pdf.bullet("Systèmes comptables et financiers DGFiP")
@@ -350,7 +350,7 @@ for scen, proba, impact, niv, couv, plan, color in rows_mat:
 
 pdf.ln(2)
 pdf.note(
-    "mobiTrace n'est pas une application critique opérationnelle. Une indisponibilité de "
+    "TRACE n'est pas une application critique opérationnelle. Une indisponibilité de "
     "quelques heures n'empêche pas le travail des agents (saisie différée possible). "
     "L'enjeu principal est l'intégrité des données d'inventaire, couverte par les "
     "sauvegardes automatiques biquotidiennes.",
@@ -376,7 +376,7 @@ pdf.bullet("Durée acceptable sans escalade : 30 minutes")
 
 pdf.h2("3.2  Mode dégradé Niveau 2 — Service totalement indisponible")
 pdf.body(
-    "mobiTrace est inaccessible. Les agents basculent sur les procédures manuelles de "
+    "TRACE est inaccessible. Les agents basculent sur les procédures manuelles de "
     "substitution décrites ci-dessous, en attendant la remise en service."
 )
 pdf.ln(1)
@@ -405,7 +405,7 @@ for i, row in enumerate(rows_sub):
 
 pdf.note(
     "Toutes les saisies effectuées sur support papier ou email doivent être intégrées "
-    "dans mobiTrace dans les 24 h suivant la remise en service, avec la date réelle "
+    "dans TRACE dans les 24 h suivant la remise en service, avec la date réelle "
     "de l'opération (champ 'date_saisie' à corriger manuellement si nécessaire).",
     color=(255, 245, 220)
 )
@@ -465,7 +465,7 @@ pdf.bullet(
     "et les procédures de substitution à appliquer"
 )
 pdf.bullet("Mise à jour toutes les heures de l'estimation de retour à la normale")
-pdf.bullet("Notification de reprise : email de confirmation dès que mobiTrace est à nouveau disponible")
+pdf.bullet("Notification de reprise : email de confirmation dès que TRACE est à nouveau disponible")
 pdf.bullet(
     "Compte-rendu d'incident : rédigé dans les 48 h suivant la résolution "
     "(causes, actions menées, mesures préventives)"
@@ -473,13 +473,13 @@ pdf.bullet(
 
 pdf.h2("4.4  Modèle de notification aux agents")
 pdf.note(
-    "Objet : [mobiTrace] Indisponibilité de service — {DATE}\n\n"
-    "L'application mobiTrace est actuellement indisponible.\n"
+    "Objet : [TRACE] Indisponibilité de service — {DATE}\n\n"
+    "L'application TRACE est actuellement indisponible.\n"
     "L'équipe technique travaille à sa restauration.\n\n"
     "Durée estimée : {DUREE} heures\n"
     "Procédure de substitution : voir procédure §3.2 du PCA\n\n"
     "Nous vous informerons dès que le service sera rétabli.\n"
-    "Équipe technique mobiTrace / DGFiP",
+    "Équipe technique TRACE / DGFiP",
     color=BLUE_LIGHT
 )
 
@@ -495,7 +495,7 @@ pdf.body(
     "Le retour à la normale est prononcé par le Responsable PCA lorsque "
     "l'ensemble des critères suivants est vérifié par l'équipe technique :"
 )
-pdf.bullet("mobiTrace est accessible depuis l'ensemble des postes agents")
+pdf.bullet("TRACE est accessible depuis l'ensemble des postes agents")
 pdf.bullet("L'authentification fonctionne pour les trois rôles (lecteur, agent, administrateur)")
 pdf.bullet("La dernière sauvegarde NFS est présente et valide dans /mnt/savetrace")
 pdf.bullet("Aucune anomalie dans les logs Nginx et PostgreSQL sur les 30 dernières minutes")
@@ -554,7 +554,7 @@ for i, row in enumerate(rows_dash):
 
 pdf.ln(3)
 pdf.note(
-    "Document généré automatiquement par generate_pca_pdf.py (dépôt mobiTrace). "
+    "Document généré automatiquement par generate_pca_pdf.py (dépôt TRACE). "
     "Pour toute question : equipe.support@dgfip.finances.gouv.fr",
     color=GREY_LIGHT
 )

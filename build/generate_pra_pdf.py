@@ -1,5 +1,5 @@
 """
-Génération du document PDF : Plan de Reprise d'Activité (PRA) — mobiTrace / DGFiP
+Génération du document PDF : Plan de Reprise d'Activité (PRA) — TRACE / DGFiP
 Polices : DejaVu (Unicode TTF) pour la gestion des caractères français et symboles
 """
 from pathlib import Path
@@ -52,7 +52,7 @@ class PDF(FPDF):
         self.set_y(2)
         self.set_font("Sans", "B", 8.5)
         self.set_text_color(*WHITE)
-        self.cell(0, 9, "mobiTrace — Document confidentiel interne", align="C")
+        self.cell(0, 9, "TRACE — Document confidentiel interne", align="C")
         self.set_text_color(*BLACK)
         self.set_y(20)
 
@@ -64,7 +64,7 @@ class PDF(FPDF):
         self.set_text_color(*WHITE)
         self.cell(
             0, 13,
-            f"PRA — Plan de Reprise d'Activité mobiTrace  |  "
+            f"PRA — Plan de Reprise d'Activité TRACE  |  "
             f"Édité le {TODAY}  |  Page {self.page_no()}",
             align="C",
         )
@@ -188,8 +188,8 @@ class PDF(FPDF):
 # =============================================================================
 
 pdf = PDF()
-pdf.set_title("Plan de Reprise d'Activité — mobiTrace")
-pdf.set_author("mobiTrace / DGFiP")
+pdf.set_title("Plan de Reprise d'Activité — TRACE")
+pdf.set_author("TRACE / DGFiP")
 
 # ─────────────────────────────────────────────────────────────────────────────
 # PAGE DE TITRE
@@ -206,7 +206,7 @@ pdf.ln(7)
 
 pdf.set_font("Sans", "B", 22)
 pdf.set_text_color(*BLUE_DARK)
-pdf.cell(0, 12, "mobiTrace", align="C", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+pdf.cell(0, 12, "TRACE", align="C", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
 pdf.set_font("Sans", "B", 15)
 pdf.cell(0, 9, "Plan de Reprise d'Activité", align="C",
          new_x=XPos.LMARGIN, new_y=YPos.NEXT)
@@ -224,7 +224,7 @@ meta = [
     ("Référence",  "TRACE-PRA-2026"),
     ("Version",    "1.0"),
     ("Date",       TODAY),
-    ("Auteur",     "Équipe technique mobiTrace / DGFiP"),
+    ("Auteur",     "Équipe technique TRACE / DGFiP"),
 ]
 cw = [52, CONTENT_W - 52]
 for label, val in meta:
@@ -247,7 +247,7 @@ pdf.cell(CONTENT_W, 7, "  Résumé exécutif", border="LTR", fill=True,
 pdf.set_font("Sans", "", 8.8)
 resume = (
     "Ce document définit les procédures étape par étape pour reprendre les services "
-    "mobiTrace après un sinistre majeur, avec un objectif de RTO de 4 heures et RPO "
+    "TRACE après un sinistre majeur, avec un objectif de RTO de 4 heures et RPO "
     "de 12 heures.\n\n"
     "Il couvre quatre scénarios : corruption de la base de données (S2), compromission "
     "de sécurité (S3), sinistre total du serveur TRACE (S4) et perte du serveur NFS (S5). "
@@ -325,7 +325,7 @@ pdf.h2("1.3  Prérequis à la reprise")
 pdf.body("Avant de démarrer toute procédure PRA, s'assurer de disposer de :")
 pdf.bullet("Accès physique ou SSH root au serveur TRACE (ou à une machine de remplacement)")
 pdf.bullet("Accès SSH au serveur NFS (pour copier les dumps si NFS non monté)")
-pdf.bullet("Les fichiers .deb des paquets mobiTrace (trace-server, trace-backup-client, etc.)")
+pdf.bullet("Les fichiers .deb des paquets TRACE (trace-server, trace-backup-client, etc.)")
 pdf.bullet("Une connexion réseau opérationnelle entre les deux machines")
 pdf.bullet(
     "Note : le RTO commence à l'heure de détection du sinistre, "
@@ -471,7 +471,7 @@ pdf.h1("4. Procédure S4 — Sinistre total du serveur TRACE")
 
 pdf.body(
     "La machine principale est perdue (panne irréparable, incendie, vol). "
-    "Objectif : reconstruire mobiTrace sur une nouvelle machine et restaurer "
+    "Objectif : reconstruire TRACE sur une nouvelle machine et restaurer "
     "depuis les dumps NFS. RTO cible : 4 heures."
 )
 
@@ -488,7 +488,7 @@ pdf.phase_badge("PHASE 1 — Réinstallation des paquets",
 pdf.code(
     "# Sur la nouvelle machine Debian 13 :\n"
     "# 1. Copier les paquets .deb depuis une source sûre (clé USB, dépôt interne)\n"
-    "#    Les paquets sont dans le dépôt mobiTrace : build/*.deb\n"
+    "#    Les paquets sont dans le dépôt TRACE : build/*.deb\n"
     "\n"
     "# 2. Installer dans l'ordre :\n"
     "sudo apt install ./trace-server_1.0.0_all.deb          # installation principale\n"
@@ -680,7 +680,7 @@ pdf.bullet("Annuellement, même sans évolution (révision formelle et validatio
 
 pdf.ln(3)
 pdf.note(
-    "Document généré automatiquement par generate_pra_pdf.py (dépôt mobiTrace). "
+    "Document généré automatiquement par generate_pra_pdf.py (dépôt TRACE). "
     "Pour toute question : equipe.support@dgfip.finances.gouv.fr",
     color=GREY_LIGHT
 )

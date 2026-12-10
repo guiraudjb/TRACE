@@ -1,5 +1,5 @@
 """
-Génération du document PDF : Arbitrage criticité des données — mobiTrace
+Génération du document PDF : Arbitrage criticité des données — TRACE
 Polices : DejaVu (Unicode TTF) pour la gestion des caractères français et symboles
 """
 from pathlib import Path
@@ -55,7 +55,7 @@ class PDF(FPDF):
         self.set_y(2)
         self.set_font("Sans", "B", 8.5)
         self.set_text_color(*WHITE)
-        self.cell(0, 9, "mobiTrace — Document confidentiel interne", align="C")
+        self.cell(0, 9, "TRACE — Document confidentiel interne", align="C")
         self.set_text_color(*BLACK)
         self.set_y(20)
 
@@ -67,7 +67,7 @@ class PDF(FPDF):
         self.set_text_color(*WHITE)
         self.cell(
             0, 13,
-            f"Arbitrage criticité des données — mobiTrace  |  "
+            f"Arbitrage criticité des données — TRACE  |  "
             f"Édité le {TODAY}  |  Page {self.page_no()}",
             align="C",
         )
@@ -234,8 +234,8 @@ class PDF(FPDF):
 # =============================================================================
 
 pdf = PDF()
-pdf.set_title("Arbitrage criticité des données — mobiTrace")
-pdf.set_author("mobiTrace / DGFiP")
+pdf.set_title("Arbitrage criticité des données — TRACE")
+pdf.set_author("TRACE / DGFiP")
 
 # ─────────────────────────────────────────────────────────────────────────────
 # PAGE DE TITRE
@@ -252,7 +252,7 @@ pdf.ln(7)
 
 pdf.set_font("Sans", "B", 22)
 pdf.set_text_color(*BLUE_DARK)
-pdf.cell(0, 12, "mobiTrace", align="C", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+pdf.cell(0, 12, "TRACE", align="C", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
 pdf.set_font("Sans", "B", 15)
 pdf.cell(0, 9, "Arbitrage criticité des données", align="C",
          new_x=XPos.LMARGIN, new_y=YPos.NEXT)
@@ -270,7 +270,7 @@ meta = [
     ("Référence",  "TRACE-SEC-DATA-2026"),
     ("Version",    "1.0"),
     ("Date",       TODAY),
-    ("Auteur",     "Équipe technique mobiTrace / DGFiP"),
+    ("Auteur",     "Équipe technique TRACE / DGFiP"),
 ]
 cw = [52, CONTENT_W - 52]
 for label, val in meta:
@@ -292,11 +292,11 @@ pdf.cell(CONTENT_W, 7, "  Résumé exécutif", border="LTR", fill=True,
          new_x=XPos.LMARGIN, new_y=YPos.NEXT)
 pdf.set_font("Sans", "", 8.8)
 resume = (
-    "Ce document établit l'arbitrage de criticité des données traitées par mobiTrace, "
+    "Ce document établit l'arbitrage de criticité des données traitées par TRACE, "
     "application souveraine de gestion d'inventaire mobilier développée par et pour la DGFiP. "
     "L'analyse suit la grille CIA (Confidentialité / Intégrité / Disponibilité) et les niveaux "
     "de classification ANSSI (Public / Interne / Sensible / Critique).\n\n"
-    "Résultat : mobiTrace traite principalement des données de niveau Interne à Sensible, "
+    "Résultat : TRACE traite principalement des données de niveau Interne à Sensible, "
     "sans secret d'État ni donnée financière. Deux actifs ressortent au niveau Critique : "
     "le secret JWT et les dumps de sauvegarde. Ce sont les priorités de sécurisation "
     "immédiates. Trois points de risque structurels sont identifiés avec leurs remédiations."
@@ -372,7 +372,7 @@ pdf.ln(4)
 
 pdf.h2("1.3  Périmètre de l'application")
 pdf.body(
-    "mobiTrace est une application souveraine déployée en intranet DGFiP, sans exposition "
+    "TRACE est une application souveraine déployée en intranet DGFiP, sans exposition "
     "internet. Les utilisateurs sont exclusivement des agents publics authentifiés. "
     "Le code source est public (CC BY-NC-SA) mais les données de production restent "
     "strictement internes."
@@ -585,7 +585,7 @@ for label, count, color, bg in niveaux:
 
 pdf.ln(3)
 pdf.note(
-    "Conclusion : mobiTrace est une application à sensibilité globale INTERNE à SENSIBLE. "
+    "Conclusion : TRACE est une application à sensibilité globale INTERNE à SENSIBLE. "
     "Aucune donnée de niveau Secret défense ni financière. Les deux actifs Critique "
     "(secret JWT et dumps) sont des vecteurs d'amplification de risque qui, compromis, "
     "élèvent de fait le niveau de l'ensemble de l'application.",
@@ -808,7 +808,7 @@ for item in securite_ok:
 
 pdf.ln(3)
 pdf.note(
-    "Document généré automatiquement par generate_arbitrage_criticite_pdf.py (dépôt mobiTrace). "
+    "Document généré automatiquement par generate_arbitrage_criticite_pdf.py (dépôt TRACE). "
     "Pour toute question : équipe technique DGFiP.",
     color=GREY_LIGHT
 )

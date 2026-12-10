@@ -1,5 +1,5 @@
 """
-Génération du document PDF : Guide d'assistance — mobiTrace / DGFiP
+Génération du document PDF : Guide d'assistance — TRACE / DGFiP
 Destiné aux équipes de support N1/N2/N3
 """
 from pathlib import Path
@@ -53,7 +53,7 @@ class PDF(FPDF):
         self.set_y(2)
         self.set_font("Sans", "B", 8.5)
         self.set_text_color(*WHITE)
-        self.cell(0, 9, "mobiTrace — Document confidentiel interne", align="C")
+        self.cell(0, 9, "TRACE — Document confidentiel interne", align="C")
         self.set_text_color(*BLACK)
         self.set_y(20)
 
@@ -65,7 +65,7 @@ class PDF(FPDF):
         self.set_text_color(*WHITE)
         self.cell(
             0, 13,
-            f"Guide d'assistance mobiTrace  |  Édité le {TODAY}  |  Page {self.page_no()}",
+            f"Guide d'assistance TRACE  |  Édité le {TODAY}  |  Page {self.page_no()}",
             align="C",
         )
         self.set_text_color(*BLACK)
@@ -288,8 +288,8 @@ class PDF(FPDF):
 # =============================================================================
 
 pdf = PDF()
-pdf.set_title("Guide d'assistance — mobiTrace")
-pdf.set_author("mobiTrace / DGFiP")
+pdf.set_title("Guide d'assistance — TRACE")
+pdf.set_author("TRACE / DGFiP")
 
 # ─────────────────────────────────────────────────────────────────────────────
 # PAGE DE TITRE
@@ -306,7 +306,7 @@ pdf.ln(7)
 
 pdf.set_font("Sans", "B", 22)
 pdf.set_text_color(*BLUE_DARK)
-pdf.cell(0, 12, "mobiTrace", align="C", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+pdf.cell(0, 12, "TRACE", align="C", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
 pdf.set_font("Sans", "B", 15)
 pdf.cell(0, 9, "Guide d'assistance", align="C",
          new_x=XPos.LMARGIN, new_y=YPos.NEXT)
@@ -345,7 +345,7 @@ pdf.set_font("Sans", "", 8.8)
 pdf.set_x(MARGIN_L)
 pdf.multi_cell(CONTENT_W, 5.2,
     "  Ce guide est destiné aux agents et techniciens chargés de l'assistance aux utilisateurs "
-    "de mobiTrace. Il définit les trois niveaux d'escalade (N1 agent, N2 support technique, "
+    "de TRACE. Il définit les trois niveaux d'escalade (N1 agent, N2 support technique, "
     "N3 infrastructure), fournit une procédure de résolution pour chaque problème courant, "
     "recense les questions fréquentes des utilisateurs, et décrit les opérations de gestion "
     "des comptes (création, réinitialisation de mot de passe, gestion des rôles).",
@@ -360,7 +360,7 @@ pdf.set_text_color(*BLUE_DARK)
 pdf.cell(CONTENT_W, 6, "  Sommaire", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
 pdf.set_text_color(*BLACK)
 sommaire = [
-    ("1.", "Présentation de mobiTrace pour les équipes support",  "2"),
+    ("1.", "Présentation de TRACE pour les équipes support",  "2"),
     ("2.", "Système d'escalade N1 / N2 / N3",                     "3"),
     ("3.", "Guide de résolution des problèmes courants",           "4–5"),
     ("4.", "FAQ utilisateurs",                                     "6–7"),
@@ -384,18 +384,18 @@ for num, titre, page in sommaire:
 # ─────────────────────────────────────────────────────────────────────────────
 pdf.add_page()
 
-pdf.h1("1. Présentation de mobiTrace pour les équipes support")
+pdf.h1("1. Présentation de TRACE pour les équipes support")
 
-pdf.h2("1.1  Qu'est-ce que mobiTrace ?")
+pdf.h2("1.1  Qu'est-ce que TRACE ?")
 pdf.body(
-    "mobiTrace (nom applicatif : TRACE) est une application web souveraine développée par "
+    "TRACE (nom applicatif : TRACE) est une application web souveraine développée par "
     "la DGFiP pour gérer l'inventaire du mobilier et des équipements administratifs. "
     "Elle permet aux agents de consulter, saisir, modifier et tracer le parc mobilier "
     "via des QR codes, avec une application satellite (PWA) utilisable hors réseau."
 )
 pdf.body(
     "L'application est accessible uniquement sur le réseau interne DGFiP, via navigateur web "
-    "(HTTPS). Il n'existe pas d'application mobile native : la PWA mobiTrace-SCAN s'installe "
+    "(HTTPS). Il n'existe pas d'application mobile native : la PWA TRACE-SCAN s'installe "
     "depuis le navigateur du terminal mobile."
 )
 
@@ -436,7 +436,7 @@ for i, row in enumerate(statuts):
 
 pdf.h2("1.4  Architecture simplifiée (vue support)")
 pdf.body(
-    "mobiTrace repose sur deux machines. La connaissance de cette architecture permet "
+    "TRACE repose sur deux machines. La connaissance de cette architecture permet "
     "de mieux orienter les tickets vers le bon niveau de support."
 )
 pdf.ln(1)
@@ -477,7 +477,7 @@ w_n = [55, 25, CONTENT_W - 55 - 25]
 pdf.table_row(["Problème", "Délai résolution", "Action"], w_n,
               header=True, fill_color=GREEN_OK)
 for row in [
-    ("Mot de passe oublié",             "< 15 min",  "Contacter un administrateur mobiTrace (§5)"),
+    ("Mot de passe oublié",             "< 15 min",  "Contacter un administrateur TRACE (§5)"),
     ("Accès refusé (rôle incorrect)",   "< 30 min",  "Vérifier le rôle auprès de l'administrateur"),
     ("Interface lente",                 "< 30 min",  "Vider le cache navigateur, réessayer"),
     ("QR code non reconnu à la saisie", "< 15 min",  "Saisir l'ID métier manuellement (MOB-XXXXXX)"),
@@ -492,7 +492,7 @@ pdf.note(
     color=GREEN_LIGHT
 )
 
-pdf.escalade_badge("N2 — Support technique mobiTrace", "Équipe technique DGFiP",
+pdf.escalade_badge("N2 — Support technique TRACE", "Équipe technique DGFiP",
                    ORANGE_WARN, ORANGE_LIGHT)
 pdf.body(
     "Périmètre : redémarrage des services, diagnostic des logs, gestion des comptes en base, "
@@ -531,7 +531,7 @@ for row in [
     ("Panne matérielle serveur TRACE",  "< 4h (RTO)",  "Activer PRA S4 — reconstruction bare metal"),
     ("Ransomware / compromission",       "< 4h (RTO)",  "Activer PRA S3 + notification RSSI"),
     ("Perte données non restaurables",   "< 4h (RTO)",  "Activer PRA, escalader RSSI"),
-    ("Panne réseau interne DGFiP",       "Variable",    "Infrastructure DGFiP — hors périmètre mobiTrace"),
+    ("Panne réseau interne DGFiP",       "Variable",    "Infrastructure DGFiP — hors périmètre TRACE"),
 ]:
     pdf.table_row(row, w_n, fill_color=RED_LIGHT)
 
@@ -617,12 +617,12 @@ pdf.probleme_bloc(
 )
 
 pdf.probleme_bloc(
-    symptome="La PWA mobiTrace-SCAN ne se synchronise plus après une session hors ligne",
+    symptome="La PWA TRACE-SCAN ne se synchronise plus après une session hors ligne",
     causes="Token JWT expiré pendant la session hors ligne (durée de vie 8h). "
            "La PWA doit être reconnectée dès le retour en réseau.",
-    resolution="1. Demander à l'agent de se reconnecter à mobiTrace-SCAN depuis l'URL principale "
+    resolution="1. Demander à l'agent de se reconnecter à TRACE-SCAN depuis l'URL principale "
                "sur le réseau interne. 2. Si le problème persiste, vider le cache de l'application "
-               "dans les paramètres du navigateur (Paramètres → Applications → mobiTrace-SCAN → "
+               "dans les paramètres du navigateur (Paramètres → Applications → TRACE-SCAN → "
                "Vider le cache).",
     niveau="N1",
     escalade="Si le rechargement ne résout pas le problème → N2 (vérifier les logs Nginx pour erreurs 401/403)."
@@ -652,7 +652,7 @@ pdf.probleme_bloc(
 
 pdf.probleme_bloc(
     symptome="Alerte navigateur : « Certificat non sécurisé » ou « Votre connexion n'est pas privée »",
-    causes="mobiTrace utilise un certificat SSL auto-signé généré à l'installation. "
+    causes="TRACE utilise un certificat SSL auto-signé généré à l'installation. "
            "Ce comportement est normal si aucun certificat institutionnel n'a été installé.",
     resolution="1. Informer l'utilisateur que l'alerte est attendue (certificat interne). "
                "2. Lui montrer comment ajouter une exception permanente dans son navigateur. "
@@ -675,9 +675,9 @@ pdf.body(
 )
 
 pdf.faq_item(
-    "Comment me connecter à mobiTrace depuis mon poste ?",
+    "Comment me connecter à TRACE depuis mon poste ?",
     "Ouvrir un navigateur (Chrome ou Firefox recommandé) et saisir l'adresse HTTPS du serveur "
-    "mobiTrace communiquée par votre responsable informatique. Saisir votre email DGFiP et "
+    "TRACE communiquée par votre responsable informatique. Saisir votre email DGFiP et "
     "votre mot de passe, puis cliquer sur Connexion. Si votre navigateur affiche une alerte "
     "de certificat, cliquer sur « Paramètres avancés » puis « Continuer » (comportement normal).",
     niveau_badge="N1", badge_color=GREEN_OK, badge_bg=GREEN_LIGHT
@@ -685,8 +685,8 @@ pdf.faq_item(
 
 pdf.faq_item(
     "J'ai oublié mon mot de passe. Que faire ?",
-    "mobiTrace ne propose pas de réinitialisation autonome par email. Contacter votre "
-    "administrateur mobiTrace ou l'équipe support, qui réinitialisera votre mot de passe "
+    "TRACE ne propose pas de réinitialisation autonome par email. Contacter votre "
+    "administrateur TRACE ou l'équipe support, qui réinitialisera votre mot de passe "
     "depuis le panneau d'administration. Vous pourrez le modifier dès votre prochaine connexion "
     "depuis le menu Mon compte.",
     niveau_badge="N1", badge_color=GREEN_OK, badge_bg=GREEN_LIGHT
@@ -696,13 +696,13 @@ pdf.faq_item(
     "Je vois le mobilier mais je ne peux pas modifier son statut. Pourquoi ?",
     "Vous êtes connecté avec le rôle Lecteur, qui permet uniquement la consultation. "
     "Le rôle Agent est nécessaire pour modifier le statut des mobiliers. "
-    "Contacter votre administrateur mobiTrace pour qu'il mette à jour votre rôle.",
+    "Contacter votre administrateur TRACE pour qu'il mette à jour votre rôle.",
     niveau_badge="N1", badge_color=GREEN_OK, badge_bg=GREEN_LIGHT
 )
 
 pdf.faq_item(
-    "Comment scanner un QR code avec mobiTrace-SCAN sur le terrain ?",
-    "1. Ouvrir mobiTrace-SCAN dans le navigateur de votre terminal mobile (l'URL vous a été "
+    "Comment scanner un QR code avec TRACE-SCAN sur le terrain ?",
+    "1. Ouvrir TRACE-SCAN dans le navigateur de votre terminal mobile (l'URL vous a été "
     "communiquée par votre responsable). 2. Se connecter avec vos identifiants habituels. "
     "3. Appuyer sur le bouton Scanner et pointer la caméra vers le QR code. "
     "4. Si la caméra ne fonctionne pas, saisir manuellement l'ID métier (format MOB-000001). "
@@ -713,7 +713,7 @@ pdf.faq_item(
 
 pdf.faq_item(
     "Comment générer un Procès-Verbal de mise au rebut ?",
-    "1. Dans mobiTrace, passer les mobiliers concernés au statut au_rebut. "
+    "1. Dans TRACE, passer les mobiliers concernés au statut au_rebut. "
     "2. Sélectionner les mobiliers concernés (cases à cocher). "
     "3. Cliquer sur Générer PV de mise au rebut. "
     "4. Le PDF est généré directement dans votre navigateur (aucun envoi réseau). "
@@ -723,7 +723,7 @@ pdf.faq_item(
 
 pdf.faq_item(
     "Comment imprimer une étiquette QR code sur l'imprimante Zebra ?",
-    "1. Ouvrir la fiche du mobilier dans mobiTrace. "
+    "1. Ouvrir la fiche du mobilier dans TRACE. "
     "2. Cliquer sur Imprimer l'étiquette (bouton Zebra). "
     "3. L'étiquette est envoyée directement à l'imprimante réseau Zebra configurée. "
     "Si le bouton ne répond pas, vérifier que l'imprimante est allumée et en ligne. "
@@ -772,12 +772,12 @@ pdf.faq_item(
 )
 
 pdf.faq_item(
-    "Comment fonctionner sans mobiTrace si l'application est indisponible ?",
+    "Comment fonctionner sans TRACE si l'application est indisponible ?",
     "En cas d'indisponibilité, appliquer les procédures du mode dégradé (PCA §3.2) : "
     "1. Consultation : utiliser le dernier export CSV sauvegardé localement. "
     "2. Saisie de nouvelles affectations : renseigner une fiche papier temporaire "
     "(ID métier MOB-XXXXXX, lieu, structure, statut, date, agent). "
-    "3. Les saisies papier seront intégrées dans mobiTrace dans les 24h suivant "
+    "3. Les saisies papier seront intégrées dans TRACE dans les 24h suivant "
     "la remise en service. Ne pas dupliquer les enregistrements.",
     niveau_badge="N1", badge_color=GREEN_OK, badge_bg=GREEN_LIGHT
 )
@@ -803,7 +803,7 @@ pdf.code("sudo -u postgres psql -d parc_mobilier \\\n    -c \"SELECT email, nom_
 
 pdf.faq_item(
     "Peut-on avoir deux sessions simultanées avec le même compte ?",
-    "Oui. mobiTrace utilise des tokens JWT stateless : chaque connexion génère un token "
+    "Oui. TRACE utilise des tokens JWT stateless : chaque connexion génère un token "
     "indépendant valide 8 heures. Deux sessions simultanées sont possibles (ex. poste fixe + "
     "terminal mobile). La déconnexion sur l'un n'affecte pas l'autre. "
     "Il n'existe pas de mécanisme de détection de sessions multiples.",
@@ -867,7 +867,7 @@ pdf.code(
 
 pdf.h2("5.4  Désactiver un compte (agent quittant le service)")
 pdf.body(
-    "mobiTrace ne dispose pas d'un statut « inactif » natif. Pour désactiver un compte "
+    "TRACE ne dispose pas d'un statut « inactif » natif. Pour désactiver un compte "
     "d'un agent quittant le service, deux approches :"
 )
 pdf.bullet("Option 1 (recommandée) : Changer le rôle en lecteur et modifier l'email pour le rendre inopérant.")
@@ -904,11 +904,11 @@ pdf.bullet("TRACE-PCA-2026 — Plan de Continuité d'Activité (procédures mode
 pdf.bullet("TRACE-PCI-2026 — Plan de Continuité Informatique (redémarrage des services)")
 pdf.bullet("TRACE-PRA-2026 — Plan de Reprise d'Activité (restauration après sinistre)")
 pdf.bullet("TRACE-SEC-DATA-2026 — Arbitrage criticité des données")
-pdf.bullet("README mobiTrace — Architecture et procédures d'installation")
+pdf.bullet("README TRACE — Architecture et procédures d'installation")
 
 pdf.ln(3)
 pdf.note(
-    "Document généré automatiquement par generate_guide_support_pdf.py (dépôt mobiTrace). "
+    "Document généré automatiquement par generate_guide_support_pdf.py (dépôt TRACE). "
     "Pour toute question ou mise à jour : equipe.support@dgfip.finances.gouv.fr",
     color=GREY_LIGHT
 )
