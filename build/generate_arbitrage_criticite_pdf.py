@@ -2,6 +2,8 @@
 Génération du document PDF : Arbitrage criticité des données — mobiTrace
 Polices : DejaVu (Unicode TTF) pour la gestion des caractères français et symboles
 """
+from pathlib import Path
+ROOT = Path(__file__).resolve().parent.parent  # racine du dépôt TRACE
 from fpdf import FPDF
 from fpdf.enums import XPos, YPos
 from datetime import date
@@ -812,6 +814,6 @@ pdf.note(
 )
 
 # ── Sauvegarde ─────────────────────────────────────────────────────────────────
-OUTPUT = "/home/adm1/TRACE/TRACE_Arbitrage_Criticite_Donnees.pdf"
+OUTPUT = str(ROOT / "TRACE_Arbitrage_Criticite_Donnees.pdf")
 pdf.output(OUTPUT)
 print(f"PDF généré : {OUTPUT}")

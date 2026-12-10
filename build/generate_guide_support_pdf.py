@@ -2,6 +2,8 @@
 Génération du document PDF : Guide d'assistance — mobiTrace / DGFiP
 Destiné aux équipes de support N1/N2/N3
 """
+from pathlib import Path
+ROOT = Path(__file__).resolve().parent.parent  # racine du dépôt TRACE
 from fpdf import FPDF
 from fpdf.enums import XPos, YPos
 from datetime import date
@@ -911,6 +913,6 @@ pdf.note(
     color=GREY_LIGHT
 )
 
-OUTPUT = "/home/adm1/TRACE/TRACE_Guide_Assistance.pdf"
+OUTPUT = str(ROOT / "TRACE_Guide_Assistance.pdf")
 pdf.output(OUTPUT)
 print(f"PDF généré : {OUTPUT}")

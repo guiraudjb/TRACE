@@ -8,6 +8,8 @@ l'unique source de vérité du document. Le PDF de
 var/www/html/TRACE/Documentation/ est entièrement régénéré à chaque exécution,
 à partir des données vérifiées dans sbom/trace-sbom-cyclonedx.json.
 """
+from pathlib import Path
+ROOT = Path(__file__).resolve().parent.parent  # racine du dépôt TRACE
 import json
 from fpdf import FPDF
 from fpdf.fonts import FontFace
@@ -39,8 +41,8 @@ CONTENT_W = PAGE_W - MARGIN_L - MARGIN_R
 
 TODAY = date.today().strftime("%d/%m/%Y")
 
-SBOM = json.load(open("/home/adm1/TRACE/sbom/trace-sbom-cyclonedx.json", encoding="utf-8"))
-DEB_OUT = "/home/adm1/TRACE/build/trace-server/var/www/html/TRACE/Documentation/Nomenclature BOM - TRACE & TRACE-SCAN v2.pdf"
+SBOM = json.load(open(ROOT / "sbom" / "trace-sbom-cyclonedx.json", encoding="utf-8"))
+DEB_OUT = str(ROOT / "build" / "trace-server/var/www/html/TRACE/Documentation" / "Nomenclature BOM - TRACE & TRACE-SCAN v2.pdf")
 
 
 def prop(c, name):
@@ -217,14 +219,14 @@ pdf.line(MARGIN_L, pdf.get_y(), PAGE_W - MARGIN_R, pdf.get_y())
 pdf.ln(8)
 
 meta = [
-    ("Référence", "TRACE-BOM-2026-V4"),
-    ("Version du document", "4 (remplace la v3 du 19/08/2026 et la v2 de juin 2026)"),
+    ("Référence", "TRACE-BOM-2026-V5"),
+    ("Version du document", "5 (remplace la v4 du 20/08/2026, la v3 du 19/08/2026 et la v2 de juin 2026)"),
     ("Date de mise à jour", TODAY),
     ("Auteur", "Analyse technique assistée (Claude Sonnet 5)"),
-    ("Applications", "TRACE (5 paquets Debian) & TRACE-SCAN (PWA satellite, hors paquet)"),
+    ("Applications", "TRACE (5 paquets Debian : trace-server 1.0.3, trace-zebra-printer 1.0.2, paquets de sauvegarde 1.0.0) & TRACE-SCAN (PWA satellite, hors paquet)"),
     ("Cible système", "Debian 13 (Trixie), amd64"),
     ("Pendant machine-lisible", "sbom/trace-sbom-cyclonedx.json (CycloneDX 1.6, validé sans erreur)"),
-    ("Dernier correctif sécurité", "20/08/2026 — jsPDF et DSFR corrigés dans trace-server (1.0.0 -> 1.0.2), voir §3bis"),
+    ("Derniers correctifs sécurité", "19/11/2026 — release trace-server 1.0.3 / trace-zebra-printer 1.0.2 (TRACE-2026-001 à 003) ; 10/12/2026 — dernière copie de jsPDF 2.5.1 (TRACE-SCAN) mise à jour, voir §5"),
 ]
 cw = [60, CONTENT_W - 60]
 for label, val in meta:
@@ -244,7 +246,7 @@ pdf.set_font("Sans", "B", 9.5)
 pdf.cell(CONTENT_W, 7, "  Résumé exécutif", border="LTR", fill=True, new_x=XPos.LMARGIN, new_y=YPos.NEXT)
 pdf.set_font("Sans", "", 8.8)
 resume = (
-    "Cette édition (v4) corrige et complète la nomenclature de juin 2026 à partir d'une inspection "
+    "L'édition v4 a corrigé et complété la nomenclature de juin 2026 à partir d'une inspection "
     "directe des fichiers vendorisés et des paquets .deb du dépôt (versions confirmées par "
     "empreinte SHA-256 comparée aux tarballs npm/releases officiels, pas par simple lecture "
     "de code), et d'une résolution réelle des dépendances Debian transitives sur des conteneurs "
@@ -255,7 +257,13 @@ resume = (
     "(chemin de script incorrect). Ces deux points, ainsi que le retard de sécurité de DSFR, sont "
     "corrigés dans cette édition (jsPDF 4.2.1, jsPDF-AutoTable 5.0.8, DSFR 1.15.2 — trace-server "
     "1.0.0 -> 1.0.2) et vérifiés fonctionnels par exécution réelle dans un navigateur — voir §3, "
-    "§3bis et §5."
+    "§3bis et §5. La v5 (10/12/2026) intègre la release de sécurité du 19/11/2026 (trace-server "
+    "1.0.3, trace-zebra-printer 1.0.2) : trois vulnérabilités propres au projet corrigées "
+    "(TRACE-2026-001 critique : le rôle anonyme de l'API avait les droits administrateur ; "
+    "TRACE-2026-002 et 003), retrait de utils/archives/ (dont une copie résiduelle de jsPDF "
+    "2.5.1 servie par nginx), versions minimales de PostgreSQL, Nginx et Python imposées. La "
+    "dernière copie de jsPDF 2.5.1, dans TRACE-SCAN, a été mise à jour le 10/12/2026 : le "
+    "projet n'en contient plus aucune."
 )
 pdf.set_x(MARGIN_L)
 pdf.multi_cell(CONTENT_W, 5.2, f"  {resume}", border="LBR", fill=True, new_x=XPos.LMARGIN, new_y=YPos.NEXT)
@@ -269,9 +277,8 @@ pdf.set_x(MARGIN_L)
 pdf.set_font("Sans", "BI", 8.2)
 pdf.multi_cell(
     CONTENT_W, 5,
-    "  Corrigé le 20/08/2026 — jsPDF (2 CVE critiques, 12 au total), jsPDF-AutoTable (chemin de "
-    "chargement cassé) et DSFR (correctif de sécurité 1.15.0 manquant) ont été mis à jour et "
-    "vérifiés fonctionnels en conditions réelles. Détail en §3bis et §5.",
+    "  Corrigés : TRACE-2026-001 à 003 (trace-server 1.0.3, 19/11/2026) et dernière copie de "
+    "jsPDF 2.5.1 (TRACE-SCAN, 10/12/2026). Détail en §5.",
     border=1, fill=True, new_x=XPos.LMARGIN, new_y=YPos.NEXT,
 )
 pdf.set_draw_color(*BLACK)
@@ -313,8 +320,8 @@ pdf.wrap_table(
 pdf.h1("2. Infrastructure & Backend (Machine TRACE)")
 w2 = [26, 32, 30, CONTENT_W - 88]
 rows2 = [
-    ("Nginx", "1.26.3-3+deb13u7", "trace-server", "Reverse proxy TLS, routage API, rate limiting. apt."),
-    ("PostgreSQL", "17.11-0+deb13u1", "trace-server", "Auth pgcrypto, logique métier (Triggers/RPC). apt."),
+    ("Nginx", "1.26.3-3+deb13u11", "trace-server", "Reverse proxy TLS, routage API, rate limiting. apt. Version minimale imposée par Depends depuis 1.0.3."),
+    ("PostgreSQL", "17.12-0+deb13u1", "trace-server", "Auth pgcrypto, logique métier (Triggers/RPC). apt. Version minimale imposée par Depends depuis 1.0.3."),
     ("PostgREST", "14.8 (binaire)", "trace-server", "Corrigé depuis « v12.x » (édition précédente, erroné) — voir §3bis."),
     ("OpenSSL", "3.5.6-1~deb13u2", "trace-server", "Certificats TLS/SSL locaux. apt."),
     ("Fail2Ban", "1.1.0-8", "trace-server", "Anti-bruteforce sur /api/rpc/login (5 tentatives -> ban 1h). apt."),
@@ -324,7 +331,9 @@ pdf.note(
     "PostgreSQL/Nginx/OpenSSL/Fail2Ban : versions résolues le 19/08/2026 par installation réelle "
     "des dépendances déclarées (postgresql, postgresql-contrib, nginx, openssl, sudo, fail2ban) "
     "dans un conteneur Debian 13 Trixie éphémère — pas de VM TRACE réelle disponible pour cette "
-    "analyse (voir §9, méthodologie)."
+    "analyse (voir §9, méthodologie). PostgreSQL, Nginx et Python 3.13 relevés à nouveau sur "
+    "trixie-security le 19/11/2026 et imposés comme versions minimales dans les Depends de "
+    "trace-server 1.0.3 et trace-zebra-printer 1.0.2."
 )
 
 pdf.h2("2bis. Modules d'infrastructure optionnels (paquets satellites)")
@@ -383,22 +392,19 @@ pdf.note(
     color=GREEN_BG, border_color=GREEN_OK,
 )
 
-pdf.h3("Composants archivés (retirés du bundle actif)")
-w3arch = [42, 26, CONTENT_W - 68]
-rows3arch = [
-    ("jsPDF-AutoTable", "3.5.25", "Version historique conservée dans archives/ (celle utilisée en production est désormais 5.0.8, directement dans utils/ — voir ci-dessus)."),
-    ("QR Code Styling", "1.6.0-rc.1", "Version confirmée le 19/08/2026 par empreinte identique au tarball npm officiel. Aucune CVE connue."),
-    ("qrcode.min.js (davidshimjs)", "1.0.0", "Version confirmée le 19/08/2026 par empreinte identique au dépôt GitHub officiel et au mirroir npm « qrcodejs » (seule release taguée disponible). Aucune CVE connue."),
-]
-pdf.wrap_table(["Composant", "Version", "Statut"], rows3arch, w3arch)
+pdf.h3("Composants archivés (supprimés en trace-server 1.0.3)")
+pdf.body(
+    "Le répertoire utils/archives/ (jsPDF 2.5.1, jsPDF-AutoTable 3.5.25, QR Code Styling "
+    "1.6.0-rc.1, qrcode.min.js 1.0.0 et anciens générateurs HTML) était encore servi par nginx "
+    "jusqu'à trace-server 1.0.2 inclus, ce qui exposait une copie vulnérable de jsPDF. Il a été "
+    "supprimé du paquet en 1.0.3 (19/11/2026).", size=8.5,
+)
 
 pdf.h3("Outils front-end (utils/)")
 w3html = [70, 40, CONTENT_W - 110]
 rows3html = [
     ("zebra2.html", "ACTIF — courant", "Générateur d'étiquettes ZPL (DataMatrix, via bwip-js). Lié depuis Administration."),
     ("zebra-codebar-generator.html", "présent, non lié", "Ancien générateur (Code128, via JsBarcode). Plus référencé depuis l'interface."),
-    ("zebra-codebar-generator-finetune.html", "présent, non lié", "Variante affinée de l'ancien générateur. Non référencée."),
-    ("codebar-generator.html / qrcode-generator.html / copytop-qrcode-generator.html / etiquettes-generator.html", "archivés", "Anciens générateurs, conservés en archives/ pour référence."),
 ]
 pdf.wrap_table(["Fichier HTML", "Statut", "Rôle"], rows3html, w3html)
 
@@ -412,7 +418,8 @@ pdf.body(
     "releases GitHub) et à la base de vulnérabilités OSV.dev interrogée sur la version exacte "
     "vendorisée, plutôt que sur une simple estimation de recence. Les deux composants en retard sur "
     "un correctif de sécurité (jsPDF, DSFR) ont été mis à jour et vérifiés fonctionnels le "
-    "20/08/2026 — le tableau ci-dessous reflète l'état après correction."
+    "20/08/2026 — le tableau ci-dessous reflète l'état après correction. Les composants archivés "
+    "ne figurent plus : ils ont été supprimés en trace-server 1.0.3."
 )
 w3b = [30, 26, 30, 22, CONTENT_W - 108]
 rows3b = [
@@ -423,11 +430,9 @@ rows3b = [
     ("jsPDF", "~~2.5.1~~ 4.2.1", "4.2.1", "Corrigé le 20/08/2026", "12 CVE connues dont 2 critiques affectaient 2.5.1 (CVE-2025-68428, CVE-2026-31938) ; version vendorisée = dernière amont, toutes corrigées."),
     ("jsPDF-AutoTable", "~~3.5.25~~ 5.0.8", "5.0.8", "Corrigé le 20/08/2026", "Version vendorisée = dernière amont ; anomalie de chargement également corrigée, voir §3."),
     ("html5-qrcode", "2.3.8", "2.3.8", "À jour", "Dernière version publiée ; aucune CVE connue."),
-    ("QR Code Styling (archivé)", "1.6.0-rc.1", "1.9.2", "En retard", "Aucune CVE connue ; composant archivé, non chargé par l'interface active."),
-    ("qrcodejs (archivé)", "1.0.0", "1.0.0", "À jour", "Aucune CVE connue ; composant archivé, non chargé par l'interface active."),
 ]
 pdf.wrap_table(["Composant", "Vendorisé", "Dernière amont", "État", "Détail"], rows3b, w3b,
-                row_colors=[None, GREEN_BG, None, None, GREEN_BG, GREEN_BG, None, None, None])
+                row_colors=[None, GREEN_BG, None, None, GREEN_BG, GREEN_BG, None])
 pdf.note(
     "Contrairement à la précédente édition, les mentions « v4.x » (bwip-js) et « v12.x » "
     "(PostgREST) ont été remplacées par les versions réellement identifiées (voir méthodologie "
@@ -450,6 +455,8 @@ rows4 = [
     ("Service Worker", "natif (sw.js)", "Gestion du cache et fonctionnement hors-ligne."),
     ("html5-qrcode", "2.3.8", "Lecture de QR Codes/DataMatrix via caméra. Version confirmée par empreinte SHA-256 identique au tarball npm officiel — c'est la dernière version publiée, aucune CVE connue."),
     ("DSFR", "1.15.2", "Identité visuelle (Header Marianne). Corrigé le 20/08/2026 (même version que TRACE) — voir §3bis."),
+    ("jsPDF (ref code générator/)", "4.2.1", "Générateur d'étiquettes de référence zebra2.html, suivi dans git mais non chargé par la PWA ni mis en cache par sw.js. Mis à jour depuis 2.5.1 le 10/12/2026 (fichier identique à celui de TRACE, même SHA-256) ; génération d'étiquettes 51×25 mm vérifiée dans un navigateur."),
+    ("bwip-js (ref code générator/)", "3.0.0", "Même générateur de référence ; fichier identique à utils/bwip-js-min.js de trace-server. Aucune CVE connue."),
 ]
 pdf.wrap_table(["Composant", "Version", "Rôle / suivi"], rows4, w4)
 
@@ -466,9 +473,13 @@ rows5 = [
     ("4", "Aucun script de vendoring/vérification automatisé pour le binaire PostgREST (à la différence, par exemple, d'un build.sh qui téléchargerait et vérifierait une somme de contrôle à la construction) : la provenance repose sur une vérification manuelle ponctuelle, non reproductible automatiquement.", "À noter", "Documenter la version et la somme SHA-256 attendues dans build.sh, à défaut d'automatiser le téléchargement."),
     ("5", "Trois versions de composants de l'édition précédente de ce document étaient incorrectes (PostgREST « v12.x », bwip-js « v4.x », Flask/Gunicorn) : la veille de sécurité s'appuyant sur ce document n'aurait pas surveillé les bonnes releases amont.", "Corrigé (19/08/2026)", "Versions corrigées dans cette édition par vérification directe des fichiers, pas par relecture du document précédent."),
     ("6", "DSFR est vendorisé en dist npm complet (~86 Mo) dans TRACE comme dans TRACE-SCAN, plutôt qu'un sous-ensemble minimal des fichiers réellement chargés (dsfr.min.css, favicon/, fonts/, icons/, utility/).", "Mineur (hygiène)", "Réduire au sous-ensemble effectivement référencé par index.html pour alléger le paquet, sans urgence."),
+    ("7", "TRACE-2026-001 (critique) : le rôle anonyme de l'API (divagil) héritait des droits agent/administrateur/lecteur ; toute requête sans jeton sur /api/ s'exécutait avec les droits administrateur (hachés des mots de passe, création de comptes, journal d'audit, suppression de mobilier).", "Corrigé (19/11/2026)", "trace-server 1.0.3 : divagil NOINHERIT, bascule par SET ROLE seulement ; migration appliquée à la mise à jour. Après mise à jour, contrôler la liste des comptes et le journal d'audit."),
+    ("8", "TRACE-2026-002 (haute) : le postinst supprimait et recréait la base (DROP DATABASE) à chaque exécution, y compris lors d'une mise à jour : perte de toutes les données.", "Corrigé (19/11/2026)", "trace-server 1.0.3 : base conservée en mise à jour ; évolutions de schéma par fichiers usr/share/trace/migrations/<version>.sql."),
+    ("9", "TRACE-2026-003 (haute) : fichiers du paquet livrés avec l'uid/gid du poste de construction (1000) ; sur la cible, l'utilisateur d'uid 1000 pouvait modifier les fichiers servis et les scripts.", "Corrigé (19/11/2026)", "trace-server 1.0.3 : paquet construit en root:root."),
+    ("10", "Copies résiduelles de jsPDF 2.5.1 (12 CVE) : utils/archives/ de trace-server, servi par nginx jusqu'à 1.0.2, et TRACE-SCAN/ref code générator/.", "Corrigé (10/12/2026)", "utils/archives/ supprimé en 1.0.3 ; copie TRACE-SCAN mise à jour en 4.2.1 le 10/12/2026. Plus aucune copie de 2.5.1 dans le projet."),
 ]
 pdf.wrap_table(["#", "Constat", "Sévérité", "Recommandation"], rows5, w5, align=["CENTER", "LEFT", "CENTER", "LEFT"],
-                row_colors=[GREEN_BG, GREEN_BG, GREEN_BG, None, GREEN_BG, None])
+                row_colors=[GREEN_BG, GREEN_BG, GREEN_BG, None, GREEN_BG, None, GREEN_BG, GREEN_BG, GREEN_BG, GREEN_BG])
 
 # =============================================================================
 # 6. VEILLE ET AUDIT
@@ -479,7 +490,7 @@ pdf.h2("6.1. Veille sur les dépendances")
 pdf.body("Contrairement aux projets Node.js, mobiTrace n'utilise pas de package-lock.json. La veille doit donc être proactive :", size=8.8)
 pdf.bullet("Système et paquets Debian : rejouer la résolution de dépendances (§9) sur des images Debian 13 à jour, ou, dès qu'une VM TRACE existe, comparer à un dpkg-query -W réel.", bold_prefix="Système : ")
 pdf.bullet("Les fichiers vendorisés actifs dans utils/ (bwip-js, jspdf.umd.min.js) et dsfr-v1.15.2/ doivent être remplacés manuellement en cas de vulnérabilité majeure publiée (veille GitHub/OSV.dev). JsBarcode reste présent mais n'est plus utilisé par l'interface actuelle.", bold_prefix="Bibliothèques JS actives : ")
-pdf.bullet("Les fichiers de utils/archives/ ne sont plus actifs en production (à l'exception du chemin erroné constaté au §3/§5, constat 2). Ils peuvent être supprimés définitivement après correction de cette anomalie.", bold_prefix="Bibliothèques archivées : ")
+pdf.bullet("utils/archives/ a été supprimé en trace-server 1.0.3. Ne pas réintroduire de copies archivées dans le répertoire servi par nginx : tout fichier présent sous /var/www/html/TRACE/ est accessible.", bold_prefix="Bibliothèques archivées : ")
 pdf.bullet("Flask, Gunicorn, CUPS (trace-zebra-printer) et Postfix (trace-backup-server-survey) sont gérés via apt. Surveiller les CVE Flask/Werkzeug en priorité.", bold_prefix="Modules optionnels : ")
 
 pdf.h2("6.2. Sécurité du code source (audit statique)")
@@ -491,7 +502,7 @@ pdf.bullet("/etc/sudoers.d/mobitrace-print accorde à www-data l'exécution sans
 pdf.h2("6.3. Gestion du patrimoine logiciel")
 pdf.bullet("Creative Commons (CC BY-NC-SA).", bold_prefix="Licence : ")
 pdf.bullet("GitHub (public). Permet l'utilisation d'outils d'analyse automatique (Dependabot, CodeQL) même sur du code Vanilla JS.", bold_prefix="Dépôt : ")
-pdf.bullet("Les 5 paquets .deb sont versionnés 1.0.0 (trace-zebra-printer en 1.0.1). Incrémenter le numéro de version à chaque modification des scripts postinst ou des fichiers embarqués, et régénérer les .deb via build.sh.", bold_prefix="Paquets Debian : ")
+pdf.bullet("trace-server 1.0.3, trace-zebra-printer 1.0.2, trace-backup-client, trace-backup-server et trace-backup-server-survey 1.0.0. Incrémenter le numéro de version à chaque modification des scripts postinst ou des fichiers embarqués, et régénérer les .deb via build.sh (qui accepte la liste des seuls paquets à reconstruire). Toute évolution du schéma passe par un fichier usr/share/trace/migrations/<version>.sql.", bold_prefix="Paquets Debian : ")
 
 # =============================================================================
 # 7-8. ANNEXES
@@ -534,7 +545,8 @@ pdf.bullet("Aucune VM ou installation réelle de TRACE n'était disponible pour 
 pdf.bullet("Les correctifs jsPDF/jsPDF-AutoTable/DSFR (§3, §3bis, §5) ont été vérifiés le 20/08/2026 en conditions réelles dans un navigateur (serveur HTTP local servant les fichiers statiques du dépôt), en appelant directement AdminCtrl.generateRebutPDF() — la fonction de production réelle qui génère les PV de mise au rebut, pas une reconstitution — avec des données d'équipements simulées : logo, en-tête, tableau et bloc signature produits sans erreur, PDF valide de 104 Ko. Seuls processRebut() en amont (import du fichier .txt, recherche et suppression des équipements via PostgREST) restent non testés, faute de base de données disponible pour cette analyse ; ils sont indépendants des composants corrigés ici (dont l'absence de test reste une limite, voir ci-dessous).")
 pdf.bullet("Aucun scan de vulnérabilités connues (CVE) réalisé sur les 406 paquets Debian des annexes A et B eux-mêmes (seuls les composants vendorisés hors dpkg ont fait l'objet d'une vérification individuelle, §3bis) — ces paquets sont par construction suivis par le Debian Security Tracker via leur paquet source.")
 pdf.bullet("La couverture OSV.dev, bien que fiable et largement utilisée, ne garantit pas l'absence de vulnérabilité non encore publiée ou non répertoriée.")
-pdf.bullet("TRACE-SCAN est un dépôt distinct de TRACE ; ce document couvre les fichiers présents localement au moment de l'analyse (/home/adm1/TRACE-SCAN), sans garantie de synchronisation avec le dépôt amont.")
+pdf.bullet("Release 1.0.3 vérifiée le 19/11/2026 contre PostgreSQL 17 et PostgREST 14.8 réels (paquets extraits localement, postinst rejoué) : requêtes anonymes refusées (401), parcours administrateur et agent inchangés.")
+pdf.bullet("TRACE-SCAN est un dépôt distinct de TRACE ; ce document couvre les fichiers présents localement au moment de l'analyse (dépôt TRACE-SCAN voisin), sans garantie de synchronisation avec le dépôt amont.")
 
 pdf.output(DEB_OUT)
 print(f"PDF régénéré : {DEB_OUT} ({pdf.page_no()} pages)")

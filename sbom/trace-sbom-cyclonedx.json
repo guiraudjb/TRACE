@@ -2,9 +2,9 @@
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
   "serialNumber": "urn:uuid:af92c254-96eb-43d0-87ad-05e708fae4f2",
-  "version": 1,
+  "version": 2,
   "metadata": {
-    "timestamp": "2026-11-19T00:00:00Z",
+    "timestamp": "2026-12-10T00:00:00Z",
     "lifecycles": [
       {
         "phase": "build"
@@ -10676,15 +10676,15 @@
     },
     {
       "type": "library",
-      "bom-ref": "js-jspdf-2.5.1-trace-scan-ref",
+      "bom-ref": "js-jspdf-4.2.1-trace-scan-ref",
       "name": "jspdf",
-      "version": "2.5.1",
-      "purl": "pkg:npm/jspdf@2.5.1",
-      "description": "Copie presente dans TRACE-SCAN/ref code générator/ (generateur d'etiquettes de reference zebra2.html), suivie dans git mais non chargee par la PWA ni mise en cache par sw.js. Vulnerable : a retirer ou a mettre a jour en 4.2.1.",
+      "version": "4.2.1",
+      "purl": "pkg:npm/jspdf@4.2.1",
+      "description": "Copie presente dans TRACE-SCAN/ref code générator/ (generateur d'etiquettes de reference zebra2.html), suivie dans git mais non chargee par la PWA ni mise en cache par sw.js. Mise a jour le 10/12/2026 depuis 2.5.1 (commit TRACE-SCAN 39e1ca9) : fichier identique a utils/jspdf.umd.min.js de trace-server (meme SHA-256). zebra2.html n'utilise que addPage, addImage et save ; generation d'un PDF 51x25 mm de 3 pages verifiee dans Chrome.",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "98ccf17aa10c20bb1301762618fcc9b6ab3a4e7f26b6071d64d0b41154df3875"
+          "content": "e6551fcdc32f09d6853b2c5126d18d01d9447e0da618a41a11ebeee0f6c20d54"
         }
       ],
       "licenses": [
@@ -10793,7 +10793,7 @@
       "dependsOn": [
         "js-dsfr-trace-1.15.2",
         "js-html5-qrcode-2.3.8",
-        "js-jspdf-2.5.1-trace-scan-ref",
+        "js-jspdf-4.2.1-trace-scan-ref",
         "js-bwip-js-3.0.0-trace-scan-ref"
       ]
     }
@@ -10946,15 +10946,25 @@
       "description": "jsPDF - inclusion de fichier local / traversee de chemin (Local File Inclusion/Path Traversal). Corrige en 4.0.0.",
       "affects": [
         {
-          "ref": "js-jspdf-2.5.1-trace-scan-ref"
+          "ref": "js-jspdf-4.2.1-trace-scan-ref",
+          "versions": [
+            {
+              "version": "2.5.1",
+              "status": "affected"
+            },
+            {
+              "version": "4.2.1",
+              "status": "unaffected"
+            }
+          ]
         }
       ],
       "analysis": {
-        "state": "exploitable",
+        "state": "resolved",
         "response": [
           "update"
         ],
-        "detail": "jsPDF 2.5.1 : remplace par 4.2.1 dans trace-server 1.0.2 (utils/), mais une copie 2.5.1 restait dans utils/archives/ et etait servie par nginx jusqu'a trace-server 1.0.2 inclus ; retiree en 1.0.3 (19/11/2026). Reste une copie dans TRACE-SCAN/ref code générator/ (hors paquet, non chargee par la PWA) : a retirer ou mettre a jour."
+        "detail": "jsPDF 2.5.1 : remplace par 4.2.1 dans trace-server 1.0.2 (utils/) ; copie 2.5.1 de utils/archives/ retiree en trace-server 1.0.3 (19/11/2026) ; derniere copie, dans TRACE-SCAN/ref code générator/, mise a jour en 4.2.1 le 10/12/2026 (commit TRACE-SCAN 39e1ca9). Plus aucune copie de jsPDF 2.5.1 dans le projet."
       },
       "recommendation": "Corrige - jsPDF 4.2.1 vendorise depuis le 20/08/2026 (trace-server 1.0.2).",
       "updated": "2026-08-20T00:00:00Z"
@@ -10986,15 +10996,25 @@
       "description": "jsPDF - injection HTML dans les chemins de nouvelle fenetre, CVSS 3.1 7.6 (AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:L). Corrige en 4.2.1.",
       "affects": [
         {
-          "ref": "js-jspdf-2.5.1-trace-scan-ref"
+          "ref": "js-jspdf-4.2.1-trace-scan-ref",
+          "versions": [
+            {
+              "version": "2.5.1",
+              "status": "affected"
+            },
+            {
+              "version": "4.2.1",
+              "status": "unaffected"
+            }
+          ]
         }
       ],
       "analysis": {
-        "state": "exploitable",
+        "state": "resolved",
         "response": [
           "update"
         ],
-        "detail": "jsPDF 2.5.1 : remplace par 4.2.1 dans trace-server 1.0.2 (utils/), mais une copie 2.5.1 restait dans utils/archives/ et etait servie par nginx jusqu'a trace-server 1.0.2 inclus ; retiree en 1.0.3 (19/11/2026). Reste une copie dans TRACE-SCAN/ref code générator/ (hors paquet, non chargee par la PWA) : a retirer ou mettre a jour."
+        "detail": "jsPDF 2.5.1 : remplace par 4.2.1 dans trace-server 1.0.2 (utils/) ; copie 2.5.1 de utils/archives/ retiree en trace-server 1.0.3 (19/11/2026) ; derniere copie, dans TRACE-SCAN/ref code générator/, mise a jour en 4.2.1 le 10/12/2026 (commit TRACE-SCAN 39e1ca9). Plus aucune copie de jsPDF 2.5.1 dans le projet."
       },
       "recommendation": "Corrige - jsPDF 4.2.1 vendorise depuis le 20/08/2026 (trace-server 1.0.2).",
       "updated": "2026-08-20T00:00:00Z"
@@ -11026,15 +11046,25 @@
       "description": "jsPDF - deni de service via dimensions GIF malveillantes (addImage/html). Corrige en 4.2.0.",
       "affects": [
         {
-          "ref": "js-jspdf-2.5.1-trace-scan-ref"
+          "ref": "js-jspdf-4.2.1-trace-scan-ref",
+          "versions": [
+            {
+              "version": "2.5.1",
+              "status": "affected"
+            },
+            {
+              "version": "4.2.1",
+              "status": "unaffected"
+            }
+          ]
         }
       ],
       "analysis": {
-        "state": "exploitable",
+        "state": "resolved",
         "response": [
           "update"
         ],
-        "detail": "jsPDF 2.5.1 : remplace par 4.2.1 dans trace-server 1.0.2 (utils/), mais une copie 2.5.1 restait dans utils/archives/ et etait servie par nginx jusqu'a trace-server 1.0.2 inclus ; retiree en 1.0.3 (19/11/2026). Reste une copie dans TRACE-SCAN/ref code générator/ (hors paquet, non chargee par la PWA) : a retirer ou mettre a jour."
+        "detail": "jsPDF 2.5.1 : remplace par 4.2.1 dans trace-server 1.0.2 (utils/) ; copie 2.5.1 de utils/archives/ retiree en trace-server 1.0.3 (19/11/2026) ; derniere copie, dans TRACE-SCAN/ref code générator/, mise a jour en 4.2.1 le 10/12/2026 (commit TRACE-SCAN 39e1ca9). Plus aucune copie de jsPDF 2.5.1 dans le projet."
       },
       "recommendation": "Corrige - jsPDF 4.2.1 vendorise depuis le 20/08/2026 (trace-server 1.0.2).",
       "updated": "2026-08-20T00:00:00Z"
@@ -11066,15 +11096,25 @@
       "description": "jsPDF - injection d'objet PDF via la couleur FreeText. Corrige en 4.2.1.",
       "affects": [
         {
-          "ref": "js-jspdf-2.5.1-trace-scan-ref"
+          "ref": "js-jspdf-4.2.1-trace-scan-ref",
+          "versions": [
+            {
+              "version": "2.5.1",
+              "status": "affected"
+            },
+            {
+              "version": "4.2.1",
+              "status": "unaffected"
+            }
+          ]
         }
       ],
       "analysis": {
-        "state": "exploitable",
+        "state": "resolved",
         "response": [
           "update"
         ],
-        "detail": "jsPDF 2.5.1 : remplace par 4.2.1 dans trace-server 1.0.2 (utils/), mais une copie 2.5.1 restait dans utils/archives/ et etait servie par nginx jusqu'a trace-server 1.0.2 inclus ; retiree en 1.0.3 (19/11/2026). Reste une copie dans TRACE-SCAN/ref code générator/ (hors paquet, non chargee par la PWA) : a retirer ou mettre a jour."
+        "detail": "jsPDF 2.5.1 : remplace par 4.2.1 dans trace-server 1.0.2 (utils/) ; copie 2.5.1 de utils/archives/ retiree en trace-server 1.0.3 (19/11/2026) ; derniere copie, dans TRACE-SCAN/ref code générator/, mise a jour en 4.2.1 le 10/12/2026 (commit TRACE-SCAN 39e1ca9). Plus aucune copie de jsPDF 2.5.1 dans le projet."
       },
       "recommendation": "Corrige - jsPDF 4.2.1 vendorise depuis le 20/08/2026 (trace-server 1.0.2).",
       "updated": "2026-08-20T00:00:00Z"
@@ -11106,15 +11146,25 @@
       "description": "jsPDF - deni de service (DoS). Corrige en 3.0.2.",
       "affects": [
         {
-          "ref": "js-jspdf-2.5.1-trace-scan-ref"
+          "ref": "js-jspdf-4.2.1-trace-scan-ref",
+          "versions": [
+            {
+              "version": "2.5.1",
+              "status": "affected"
+            },
+            {
+              "version": "4.2.1",
+              "status": "unaffected"
+            }
+          ]
         }
       ],
       "analysis": {
-        "state": "exploitable",
+        "state": "resolved",
         "response": [
           "update"
         ],
-        "detail": "jsPDF 2.5.1 : remplace par 4.2.1 dans trace-server 1.0.2 (utils/), mais une copie 2.5.1 restait dans utils/archives/ et etait servie par nginx jusqu'a trace-server 1.0.2 inclus ; retiree en 1.0.3 (19/11/2026). Reste une copie dans TRACE-SCAN/ref code générator/ (hors paquet, non chargee par la PWA) : a retirer ou mettre a jour."
+        "detail": "jsPDF 2.5.1 : remplace par 4.2.1 dans trace-server 1.0.2 (utils/) ; copie 2.5.1 de utils/archives/ retiree en trace-server 1.0.3 (19/11/2026) ; derniere copie, dans TRACE-SCAN/ref code générator/, mise a jour en 4.2.1 le 10/12/2026 (commit TRACE-SCAN 39e1ca9). Plus aucune copie de jsPDF 2.5.1 dans le projet."
       },
       "recommendation": "Corrige - jsPDF 4.2.1 vendorise depuis le 20/08/2026 (trace-server 1.0.2).",
       "updated": "2026-08-20T00:00:00Z"
@@ -11146,15 +11196,25 @@
       "description": "jsPDF - deni de service via dimensions BMP non validees (BMPDecoder). Corrige en 4.1.0.",
       "affects": [
         {
-          "ref": "js-jspdf-2.5.1-trace-scan-ref"
+          "ref": "js-jspdf-4.2.1-trace-scan-ref",
+          "versions": [
+            {
+              "version": "2.5.1",
+              "status": "affected"
+            },
+            {
+              "version": "4.2.1",
+              "status": "unaffected"
+            }
+          ]
         }
       ],
       "analysis": {
-        "state": "exploitable",
+        "state": "resolved",
         "response": [
           "update"
         ],
-        "detail": "jsPDF 2.5.1 : remplace par 4.2.1 dans trace-server 1.0.2 (utils/), mais une copie 2.5.1 restait dans utils/archives/ et etait servie par nginx jusqu'a trace-server 1.0.2 inclus ; retiree en 1.0.3 (19/11/2026). Reste une copie dans TRACE-SCAN/ref code générator/ (hors paquet, non chargee par la PWA) : a retirer ou mettre a jour."
+        "detail": "jsPDF 2.5.1 : remplace par 4.2.1 dans trace-server 1.0.2 (utils/) ; copie 2.5.1 de utils/archives/ retiree en trace-server 1.0.3 (19/11/2026) ; derniere copie, dans TRACE-SCAN/ref code générator/, mise a jour en 4.2.1 le 10/12/2026 (commit TRACE-SCAN 39e1ca9). Plus aucune copie de jsPDF 2.5.1 dans le projet."
       },
       "recommendation": "Corrige - jsPDF 4.2.1 vendorise depuis le 20/08/2026 (trace-server 1.0.2).",
       "updated": "2026-08-20T00:00:00Z"
@@ -11186,15 +11246,25 @@
       "description": "jsPDF - injection d'objet PDF via entree non desinfectee dans la methode addJS. Corrige en 4.2.0.",
       "affects": [
         {
-          "ref": "js-jspdf-2.5.1-trace-scan-ref"
+          "ref": "js-jspdf-4.2.1-trace-scan-ref",
+          "versions": [
+            {
+              "version": "2.5.1",
+              "status": "affected"
+            },
+            {
+              "version": "4.2.1",
+              "status": "unaffected"
+            }
+          ]
         }
       ],
       "analysis": {
-        "state": "exploitable",
+        "state": "resolved",
         "response": [
           "update"
         ],
-        "detail": "jsPDF 2.5.1 : remplace par 4.2.1 dans trace-server 1.0.2 (utils/), mais une copie 2.5.1 restait dans utils/archives/ et etait servie par nginx jusqu'a trace-server 1.0.2 inclus ; retiree en 1.0.3 (19/11/2026). Reste une copie dans TRACE-SCAN/ref code générator/ (hors paquet, non chargee par la PWA) : a retirer ou mettre a jour."
+        "detail": "jsPDF 2.5.1 : remplace par 4.2.1 dans trace-server 1.0.2 (utils/) ; copie 2.5.1 de utils/archives/ retiree en trace-server 1.0.3 (19/11/2026) ; derniere copie, dans TRACE-SCAN/ref code générator/, mise a jour en 4.2.1 le 10/12/2026 (commit TRACE-SCAN 39e1ca9). Plus aucune copie de jsPDF 2.5.1 dans le projet."
       },
       "recommendation": "Corrige - jsPDF 4.2.1 vendorise depuis le 20/08/2026 (trace-server 1.0.2).",
       "updated": "2026-08-20T00:00:00Z"
@@ -11226,15 +11296,25 @@
       "description": "jsPDF - condition de course sur l'etat partage du plugin addJS. Corrige en 4.1.0.",
       "affects": [
         {
-          "ref": "js-jspdf-2.5.1-trace-scan-ref"
+          "ref": "js-jspdf-4.2.1-trace-scan-ref",
+          "versions": [
+            {
+              "version": "2.5.1",
+              "status": "affected"
+            },
+            {
+              "version": "4.2.1",
+              "status": "unaffected"
+            }
+          ]
         }
       ],
       "analysis": {
-        "state": "exploitable",
+        "state": "resolved",
         "response": [
           "update"
         ],
-        "detail": "jsPDF 2.5.1 : remplace par 4.2.1 dans trace-server 1.0.2 (utils/), mais une copie 2.5.1 restait dans utils/archives/ et etait servie par nginx jusqu'a trace-server 1.0.2 inclus ; retiree en 1.0.3 (19/11/2026). Reste une copie dans TRACE-SCAN/ref code générator/ (hors paquet, non chargee par la PWA) : a retirer ou mettre a jour."
+        "detail": "jsPDF 2.5.1 : remplace par 4.2.1 dans trace-server 1.0.2 (utils/) ; copie 2.5.1 de utils/archives/ retiree en trace-server 1.0.3 (19/11/2026) ; derniere copie, dans TRACE-SCAN/ref code générator/, mise a jour en 4.2.1 le 10/12/2026 (commit TRACE-SCAN 39e1ca9). Plus aucune copie de jsPDF 2.5.1 dans le projet."
       },
       "recommendation": "Corrige - jsPDF 4.2.1 vendorise depuis le 20/08/2026 (trace-server 1.0.2).",
       "updated": "2026-08-20T00:00:00Z"
@@ -11266,15 +11346,25 @@
       "description": "jsPDF - injection PDF dans le module AcroForm permettant l'execution de JavaScript arbitraire (RadioButton). Corrige en 4.2.0.",
       "affects": [
         {
-          "ref": "js-jspdf-2.5.1-trace-scan-ref"
+          "ref": "js-jspdf-4.2.1-trace-scan-ref",
+          "versions": [
+            {
+              "version": "2.5.1",
+              "status": "affected"
+            },
+            {
+              "version": "4.2.1",
+              "status": "unaffected"
+            }
+          ]
         }
       ],
       "analysis": {
-        "state": "exploitable",
+        "state": "resolved",
         "response": [
           "update"
         ],
-        "detail": "jsPDF 2.5.1 : remplace par 4.2.1 dans trace-server 1.0.2 (utils/), mais une copie 2.5.1 restait dans utils/archives/ et etait servie par nginx jusqu'a trace-server 1.0.2 inclus ; retiree en 1.0.3 (19/11/2026). Reste une copie dans TRACE-SCAN/ref code générator/ (hors paquet, non chargee par la PWA) : a retirer ou mettre a jour."
+        "detail": "jsPDF 2.5.1 : remplace par 4.2.1 dans trace-server 1.0.2 (utils/) ; copie 2.5.1 de utils/archives/ retiree en trace-server 1.0.3 (19/11/2026) ; derniere copie, dans TRACE-SCAN/ref code générator/, mise a jour en 4.2.1 le 10/12/2026 (commit TRACE-SCAN 39e1ca9). Plus aucune copie de jsPDF 2.5.1 dans le projet."
       },
       "recommendation": "Corrige - jsPDF 4.2.1 vendorise depuis le 20/08/2026 (trace-server 1.0.2).",
       "updated": "2026-08-20T00:00:00Z"
@@ -11306,15 +11396,25 @@
       "description": "jsPDF - injection PDF dans AcroFormChoiceField permettant l'execution de JavaScript arbitraire. Corrige en 4.1.0.",
       "affects": [
         {
-          "ref": "js-jspdf-2.5.1-trace-scan-ref"
+          "ref": "js-jspdf-4.2.1-trace-scan-ref",
+          "versions": [
+            {
+              "version": "2.5.1",
+              "status": "affected"
+            },
+            {
+              "version": "4.2.1",
+              "status": "unaffected"
+            }
+          ]
         }
       ],
       "analysis": {
-        "state": "exploitable",
+        "state": "resolved",
         "response": [
           "update"
         ],
-        "detail": "jsPDF 2.5.1 : remplace par 4.2.1 dans trace-server 1.0.2 (utils/), mais une copie 2.5.1 restait dans utils/archives/ et etait servie par nginx jusqu'a trace-server 1.0.2 inclus ; retiree en 1.0.3 (19/11/2026). Reste une copie dans TRACE-SCAN/ref code générator/ (hors paquet, non chargee par la PWA) : a retirer ou mettre a jour."
+        "detail": "jsPDF 2.5.1 : remplace par 4.2.1 dans trace-server 1.0.2 (utils/) ; copie 2.5.1 de utils/archives/ retiree en trace-server 1.0.3 (19/11/2026) ; derniere copie, dans TRACE-SCAN/ref code générator/, mise a jour en 4.2.1 le 10/12/2026 (commit TRACE-SCAN 39e1ca9). Plus aucune copie de jsPDF 2.5.1 dans le projet."
       },
       "recommendation": "Corrige - jsPDF 4.2.1 vendorise depuis le 20/08/2026 (trace-server 1.0.2).",
       "updated": "2026-08-20T00:00:00Z"
@@ -11346,15 +11446,25 @@
       "description": "jsPDF - injection de metadonnees XMP stockees (usurpation, atteinte a l'integrite). Corrige en 4.1.0.",
       "affects": [
         {
-          "ref": "js-jspdf-2.5.1-trace-scan-ref"
+          "ref": "js-jspdf-4.2.1-trace-scan-ref",
+          "versions": [
+            {
+              "version": "2.5.1",
+              "status": "affected"
+            },
+            {
+              "version": "4.2.1",
+              "status": "unaffected"
+            }
+          ]
         }
       ],
       "analysis": {
-        "state": "exploitable",
+        "state": "resolved",
         "response": [
           "update"
         ],
-        "detail": "jsPDF 2.5.1 : remplace par 4.2.1 dans trace-server 1.0.2 (utils/), mais une copie 2.5.1 restait dans utils/archives/ et etait servie par nginx jusqu'a trace-server 1.0.2 inclus ; retiree en 1.0.3 (19/11/2026). Reste une copie dans TRACE-SCAN/ref code générator/ (hors paquet, non chargee par la PWA) : a retirer ou mettre a jour."
+        "detail": "jsPDF 2.5.1 : remplace par 4.2.1 dans trace-server 1.0.2 (utils/) ; copie 2.5.1 de utils/archives/ retiree en trace-server 1.0.3 (19/11/2026) ; derniere copie, dans TRACE-SCAN/ref code générator/, mise a jour en 4.2.1 le 10/12/2026 (commit TRACE-SCAN 39e1ca9). Plus aucune copie de jsPDF 2.5.1 dans le projet."
       },
       "recommendation": "Corrige - jsPDF 4.2.1 vendorise depuis le 20/08/2026 (trace-server 1.0.2).",
       "updated": "2026-08-20T00:00:00Z"
@@ -11386,15 +11496,25 @@
       "description": "jsPDF - contournement du correctif ReDoS precedent (deni de service par expression reguliere). Corrige en 3.0.1.",
       "affects": [
         {
-          "ref": "js-jspdf-2.5.1-trace-scan-ref"
+          "ref": "js-jspdf-4.2.1-trace-scan-ref",
+          "versions": [
+            {
+              "version": "2.5.1",
+              "status": "affected"
+            },
+            {
+              "version": "4.2.1",
+              "status": "unaffected"
+            }
+          ]
         }
       ],
       "analysis": {
-        "state": "exploitable",
+        "state": "resolved",
         "response": [
           "update"
         ],
-        "detail": "jsPDF 2.5.1 : remplace par 4.2.1 dans trace-server 1.0.2 (utils/), mais une copie 2.5.1 restait dans utils/archives/ et etait servie par nginx jusqu'a trace-server 1.0.2 inclus ; retiree en 1.0.3 (19/11/2026). Reste une copie dans TRACE-SCAN/ref code générator/ (hors paquet, non chargee par la PWA) : a retirer ou mettre a jour."
+        "detail": "jsPDF 2.5.1 : remplace par 4.2.1 dans trace-server 1.0.2 (utils/) ; copie 2.5.1 de utils/archives/ retiree en trace-server 1.0.3 (19/11/2026) ; derniere copie, dans TRACE-SCAN/ref code générator/, mise a jour en 4.2.1 le 10/12/2026 (commit TRACE-SCAN 39e1ca9). Plus aucune copie de jsPDF 2.5.1 dans le projet."
       },
       "recommendation": "Corrige - jsPDF 4.2.1 vendorise depuis le 20/08/2026 (trace-server 1.0.2).",
       "updated": "2026-08-20T00:00:00Z"
