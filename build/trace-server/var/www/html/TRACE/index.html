@@ -785,8 +785,10 @@
                         
                         <form id="form-modal-password">
                             <div class="fr-input-group">
-                                <label class="fr-label" for="modal-password-input">Mot de passe</label>
-                                <input class="fr-input" type="password" id="modal-password-input" required minlength="8" autocomplete="new-password">
+                                <label class="fr-label" for="modal-password-input">Mot de passe
+                                    <span class="fr-hint-text">12 caractères minimum.</span>
+                                </label>
+                                <input class="fr-input" type="password" id="modal-password-input" required minlength="12" autocomplete="new-password">
                             </div>
                             <div class="fr-mt-4w" style="display: flex; justify-content: flex-end; gap: 1rem;">
                                 <!-- Le bouton Annuler ferme la modale via aria-controls -->

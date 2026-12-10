@@ -2247,9 +2247,11 @@ const App = {
         }
 
         if (State.user.role === 'lecteur') {
-            // Masquer les outils de modification (ex: scan) uniquement pour le lecteur
+            // Masquer les outils de modification (scan, import) uniquement pour le
+            // lecteur. L'import de fichier reste visible pour l'agent (création en masse).
             const actionsToHide = [
-                'btn-nav-scan'
+                'btn-nav-scan',
+                'btn-nav-import'
             ];
             actionsToHide.forEach(id => {
                 const el = document.getElementById(id);
