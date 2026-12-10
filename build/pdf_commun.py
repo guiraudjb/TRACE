@@ -1,5 +1,5 @@
 """
-Infrastructure PDF commune aux générateurs de documentation mobiTrace
+Infrastructure PDF commune aux générateurs de documentation TRACE
 (même charte graphique que generate_bom_pdf.py : bleu Marianne, police DejaVu
 Unicode, bandeaux d'en-tête/pied). Importée par les generate_*_pdf.py.
 
@@ -40,7 +40,7 @@ TODAY = date.today().strftime("%d/%m/%Y")
 
 
 class PDF(FPDF):
-    def __init__(self, footer_label, header_label="mobiTrace — Document confidentiel interne"):
+    def __init__(self, footer_label, header_label="TRACE — Document confidentiel interne"):
         super().__init__(orientation="P", unit="mm", format="A4")
         self.footer_label = footer_label
         self.header_label = header_label

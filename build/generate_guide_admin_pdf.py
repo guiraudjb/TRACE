@@ -1,5 +1,5 @@
 """
-Génération du PDF : Guide Administrateur — mobiTrace.
+Génération du PDF : Guide Administrateur — TRACE.
 Source de vérité unique du document ; régénéré à chaque exécution.
 Mis à jour pour trace-server 1.0.5 (releases de sécurité 1.0.3 → 1.0.5).
 """
@@ -10,21 +10,21 @@ import pdf_commun as C
 ROOT = Path(__file__).resolve().parent.parent
 OUT = str(ROOT / "build" / "trace-server/var/www/html/TRACE/Documentation" / "Guide Administrateur TRACE v2.1.pdf")
 
-SRV = "trace-server_1.0.6_all.deb"
+SRV = "trace-server_1.0.7_all.deb"
 ZEB = "trace-zebra-printer_1.0.2_all.deb"
 
-pdf = C.PDF(footer_label="Guide Administrateur — mobiTrace")
-pdf.set_title("Guide Administrateur — mobiTrace")
-pdf.set_author("mobiTrace / DGFiP")
+pdf = C.PDF(footer_label="Guide Administrateur — TRACE")
+pdf.set_title("Guide Administrateur — TRACE")
+pdf.set_author("TRACE / DGFiP")
 
 pdf.title_page(
-    ["Guide Administrateur — mobiTrace", "v2.1"],
-    ["Projet : mobiTrace (Traçabilité, Réemploi et Affectation Circulaire des Équipements)",
+    ["Guide Administrateur — TRACE", "v2.1"],
+    ["Projet : TRACE (Traçabilité, Réemploi et Affectation Circulaire des Équipements)",
      "Cible : Debian 13 (Trixie), amd64 — PostgreSQL 17 + PostgREST + Nginx",
-     "Paquets : trace-server 1.0.6, trace-zebra-printer 1.0.2, paquets de sauvegarde 1.0.1"])
+     "Paquets : trace-server 1.0.7, trace-zebra-printer 1.0.2, paquets de sauvegarde 1.0.1"])
 pdf.ln(8)
 pdf.note("Ce document est destiné aux administrateurs système et aux référents techniques en charge de "
-         "l'exploitation de mobiTrace. Il couvre l'ensemble des paquets Debian du projet, y compris le "
+         "l'exploitation de TRACE. Il couvre l'ensemble des paquets Debian du projet, y compris le "
          "module d'impression Zebra. Il intègre les évolutions de sécurité des versions 1.0.3 à 1.0.5.")
 
 # =============================================================================
@@ -51,7 +51,7 @@ pdf.note("Le système résout automatiquement les dépendances et lance le scrip
 pdf.h3("Variante : paquet personnalisé par département")
 pdf.body("Des paquets départementaux pré-chargés avec les lieux et services d'un département donné sont "
          "produits par build/build-departements.sh (nom de fichier suffixé par le code département, ex. "
-         "trace-server_1.0.5_93_all.deb). Ils portent le même nom de paquet et la même version ; le "
+         "trace-server_1.0.7_93_all.deb). Ils portent le même nom de paquet et la même version ; le "
          "département actif est inscrit dans /usr/share/trace/DEPARTEMENT.")
 pdf.code("cat /usr/share/trace/DEPARTEMENT   # vérifier le département installé")
 pdf.h2("2.2 Actions automatisées (post-installation)")
@@ -159,11 +159,11 @@ pdf.body("Purge des logs : une tâche Cron (/etc/cron.d/trace_purge_logs) suppri
 # =============================================================================
 pdf.h1("7. Module d'impression Zebra (CUPS)")
 pdf.body("Le paquet trace-zebra-printer déploie un microservice d'impression permettant d'envoyer des "
-         "étiquettes ZPL directement sur une imprimante Zebra réseau depuis l'interface mobiTrace.")
+         "étiquettes ZPL directement sur une imprimante Zebra réseau depuis l'interface TRACE.")
 pdf.h2("7.1 Installation")
 pdf.code(f"sudo apt install ./{ZEB}")
 pdf.body("debconf demande l'adresse IP de l'imprimante Zebra. Cette valeur peut être modifiée ultérieurement "
-         "sans réinstaller le paquet (interface d'administration mobiTrace, section Impression, ou lpadmin).")
+         "sans réinstaller le paquet (interface d'administration TRACE, section Impression, ou lpadmin).")
 pdf.h2("7.2 Vérifier l'état et dépanner")
 pdf.code("sudo systemctl status mobitrace-print\nsudo systemctl status cups\nlpstat -p Zebra_Trace")
 pdf.body("Toujours conserver le nom d'imprimante Zebra_Trace (référencé en dur dans le microservice Flask, "

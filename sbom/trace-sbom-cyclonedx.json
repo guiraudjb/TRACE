@@ -2,7 +2,7 @@
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
   "serialNumber": "urn:uuid:af92c254-96eb-43d0-87ad-05e708fae4f2",
-  "version": 6,
+  "version": 7,
   "metadata": {
     "timestamp": "2026-12-10T00:00:00Z",
     "lifecycles": [
@@ -58,17 +58,21 @@
       {
         "name": "trace:release-2026-12-10-restore",
         "value": "trace-server 1.0.6 : trace_restore.sh rejoue les migrations apres restauration (TRACE-2026-007), pour qu'une sauvegarde ancienne ne reintroduise pas des correctifs de securite au niveau base. Correctif de script uniquement, pas de changement de schema (pas de nouvelle migration)."
+      },
+      {
+        "name": "trace:release-2026-12-11-rebranding",
+        "value": "trace-server 1.0.7 : rebranding mobiTrace -> TRACE dans les textes visibles de la documentation embarquee (Guide Administrateur, Dossier Architecture BDD, nomenclature BOM). Aucun changement de schema ni de code ; identifiants techniques (service mobitrace-print, prison Fail2Ban mobitrace-login, etc.) inchanges."
       }
     ]
   },
   "components": [
     {
       "type": "application",
-      "bom-ref": "trace:trace-server@1.0.6",
+      "bom-ref": "trace:trace-server@1.0.7",
       "name": "trace-server",
-      "version": "1.0.6",
+      "version": "1.0.7",
       "description": "Paquet principal : PostgreSQL, Nginx, API PostgREST, catalogue applicatif, anti-bruteforce Fail2Ban. 1.0.3 (19/11/2026) : role anonyme divagil NOINHERIT (TRACE-2026-001), postinst sans DROP DATABASE en mise a jour + migrations (TRACE-2026-002), fichiers root:root (TRACE-2026-003), retrait de utils/archives/ (jsPDF 2.5.1), Depends minimales postgresql-17/nginx corrigees.",
-      "purl": "pkg:deb/trace/trace-server@1.0.6?arch=all",
+      "purl": "pkg:deb/trace/trace-server@1.0.7?arch=all",
       "properties": [
         {
           "name": "trace:architecture",
@@ -10833,7 +10837,7 @@
       "description": "Le role anonyme PostgREST divagil heritait (INHERIT) des roles agent/administrateur/lecteur : toute requete sans jeton sur /api/ s'executait avec les droits administrateur (lecture des haches de mots de passe, creation de comptes administrateur, lecture du journal d'audit, suppression de mobilier).",
       "affects": [
         {
-          "ref": "trace:trace-server@1.0.6",
+          "ref": "trace:trace-server@1.0.7",
           "versions": [
             {
               "range": "vers:deb/<1.0.3",
@@ -10873,7 +10877,7 @@
       "description": "Le postinst de trace-server supprimait et recreait la base parc_mobilier (DROP DATABASE) a chaque execution, y compris lors d'une mise a jour ou d'un dpkg-reconfigure : perte totale des donnees, regeneration des secrets et du certificat.",
       "affects": [
         {
-          "ref": "trace:trace-server@1.0.6",
+          "ref": "trace:trace-server@1.0.7",
           "versions": [
             {
               "range": "vers:deb/<1.0.3",
@@ -10913,7 +10917,7 @@
       "description": "Les fichiers de trace-server etaient livres avec l'uid/gid du poste de build (1000) : sur la cible, l'utilisateur d'uid 1000 pouvait modifier le service systemd trace-api, le binaire postgrest, la configuration nginx et les scripts de sauvegarde (elevation de privileges).",
       "affects": [
         {
-          "ref": "trace:trace-server@1.0.6",
+          "ref": "trace:trace-server@1.0.7",
           "versions": [
             {
               "range": "vers:deb/<1.0.3",
@@ -11554,7 +11558,7 @@
       "description": "Lecture anonyme de l'inventaire complet : le role de connexion divagil disposait de SELECT sur la vue vue_mobiliers_recherche et de EXECUTE (via PUBLIC) sur get_filtres_disponibles et caracteristiques_txt. Une requete sans jeton sur /api/vue_mobiliers_recherche ou /api/rpc/get_filtres_disponibles renvoyait identifiants metier, lieux, statuts et facettes de tout le parc.",
       "affects": [
         {
-          "ref": "trace:trace-server@1.0.6",
+          "ref": "trace:trace-server@1.0.7",
           "versions": [
             {
               "range": "vers:deb/<1.0.4",
@@ -11594,7 +11598,7 @@
       "description": "Falsification par un agent : le role agent disposait de UPDATE sur toute la table mobiliers, lui permettant de renommer l'identifiant metier (id_metier, lie a l'etiquette QR) et d'antidater date_saisie, sans trace dans le journal d'audit (ces deux colonnes n'etaient pas journalisees par log_mobilier_action).",
       "affects": [
         {
-          "ref": "trace:trace-server@1.0.6",
+          "ref": "trace:trace-server@1.0.7",
           "versions": [
             {
               "range": "vers:deb/<1.0.4",
@@ -11698,7 +11702,7 @@
       "description": "Regression de securite a la restauration : une sauvegarde pg_dump contient l'integralite du schema (droits, fonctions, triggers) a la date du dump. L'outil de restauration trace_restore.sh (pg_restore --clean) remplacait le schema courant sans rejouer les migrations ; restaurer une sauvegarde anterieure reintroduisait donc silencieusement les correctifs de securite au niveau base (acces anonyme a l'inventaire, droits d'un agent, politique de mot de passe, garde-fous de suppression, masquage pgcrypto).",
       "affects": [
         {
-          "ref": "trace:trace-server@1.0.6",
+          "ref": "trace:trace-server@1.0.7",
           "versions": [
             {
               "range": "vers:deb/<1.0.6",

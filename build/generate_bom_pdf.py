@@ -1,6 +1,6 @@
 """
 Génération du document PDF : Bill of Materials (BOM) et Suivi de Sécurité —
-mobiTrace (TRACE & TRACE-SCAN)
+TRACE (TRACE & TRACE-SCAN)
 Polices : DejaVu (Unicode TTF) pour la gestion des caractères français et symboles
 
 Convention du projet (identique aux autres generate_*_pdf.py) : ce script est
@@ -86,7 +86,7 @@ class PDF(FPDF):
         self.set_y(2)
         self.set_font("Sans", "B", 8.5)
         self.set_text_color(*WHITE)
-        self.cell(0, 9, "mobiTrace — Document confidentiel interne", align="C")
+        self.cell(0, 9, "TRACE — Document confidentiel interne", align="C")
         self.set_text_color(*BLACK)
         self.set_y(20)
 
@@ -98,7 +98,7 @@ class PDF(FPDF):
         self.set_text_color(*WHITE)
         self.cell(
             0, 13,
-            f"BOM & Suivi de Sécurité — mobiTrace  |  Édité le {TODAY}  |  Page {self.page_no()}",
+            f"BOM & Suivi de Sécurité — TRACE  |  Édité le {TODAY}  |  Page {self.page_no()}",
             align="C",
         )
         self.set_text_color(*BLACK)
@@ -192,8 +192,8 @@ class PDF(FPDF):
 
 
 pdf = PDF()
-pdf.set_title("Bill of Materials (BOM) et Suivi de Sécurité — mobiTrace")
-pdf.set_author("mobiTrace / DGFiP")
+pdf.set_title("Bill of Materials (BOM) et Suivi de Sécurité — TRACE")
+pdf.set_author("TRACE / DGFiP")
 
 # =============================================================================
 # PAGE DE TITRE
@@ -210,7 +210,7 @@ pdf.set_text_color(*BLUE_DARK)
 pdf.cell(0, 11, "Bill of Materials (BOM)", align="C", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
 pdf.cell(0, 11, "et Suivi de Sécurité", align="C", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
 pdf.set_font("Sans", "B", 14)
-pdf.cell(0, 9, "mobiTrace (TRACE & TRACE-SCAN)", align="C", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+pdf.cell(0, 9, "TRACE (TRACE & TRACE-SCAN)", align="C", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
 pdf.set_text_color(*BLACK)
 
 pdf.ln(5)
@@ -223,7 +223,7 @@ meta = [
     ("Version du document", "5 (remplace la v4 du 20/08/2026, la v3 du 19/08/2026 et la v2 de juin 2026)"),
     ("Date de mise à jour", TODAY),
     ("Auteur", "Analyse technique assistée (Claude Sonnet 5)"),
-    ("Applications", "TRACE (5 paquets Debian : trace-server 1.0.6, trace-zebra-printer 1.0.2, paquets de sauvegarde 1.0.1) & TRACE-SCAN (PWA satellite, hors paquet)"),
+    ("Applications", "TRACE (5 paquets Debian : trace-server 1.0.7, trace-zebra-printer 1.0.2, paquets de sauvegarde 1.0.1) & TRACE-SCAN (PWA satellite, hors paquet)"),
     ("Cible système", "Debian 13 (Trixie), amd64"),
     ("Pendant machine-lisible", "sbom/trace-sbom-cyclonedx.json (CycloneDX 1.6, validé sans erreur)"),
     ("Derniers correctifs sécurité", "19/11/2026 — release trace-server 1.0.3 / trace-zebra-printer 1.0.2 (TRACE-2026-001 à 003) ; 10/12/2026 — release trace-server 1.0.4 (TRACE-2026-004/005 + durcissements postinst, Nginx, API) et dernière copie de jsPDF 2.5.1 (TRACE-SCAN) mise à jour, voir §5"),
@@ -490,7 +490,7 @@ rows5 = [
     ("14", "Aucune politique de mot de passe : creer_utilisateur et reinitialiser_mdp acceptaient un mot de passe de longueur quelconque.", "Durcissement (10/12/2026)", "trace-server 1.0.5 : minimum 12 caractères imposé côté serveur (RAISE EXCEPTION) à la création et à la réinitialisation ; indice et minlength côté interface. Migration 1.0.5.sql."),
     ("15", "Aucun garde-fou de suppression de compte : un administrateur pouvait, via DELETE sur /utilisateurs, supprimer son propre compte ou le dernier administrateur et verrouiller l'application.", "Durcissement (10/12/2026)", "trace-server 1.0.5 : déclencheur BEFORE DELETE refusant la suppression de son propre compte et du dernier administrateur. Vérifié : suppression bloquée, suppression d'un autre compte conservée."),
     ("16", "Le bouton d'import de fichier (création/réaffectation en masse) était visible pour le rôle lecteur, alors que le serveur rejette déjà ses écritures (incohérence d'interface, pas de faille).", "Mineur (hygiène)", "trace-server 1.0.5 : bouton d'import masqué pour le lecteur (reste visible pour l'agent, à qui l'import est destiné)."),
-    ("17", "TRACE-2026-007 (moyenne) : régression de sécurité à la restauration. Une sauvegarde contient tout le schéma (droits, fonctions, triggers) à sa date ; trace_restore.sh (pg_restore --clean) remplaçait le schéma sans rejouer les migrations, de sorte qu'une sauvegarde ancienne réintroduisait silencieusement les correctifs de sécurité au niveau base.", "Corrigé (10/12/2026)", "trace-server 1.0.6 : trace_restore.sh rejoue toutes les migrations (idempotentes) après la restauration, réalignant la base sur la version installée, puis resynchronise le secret JWT. Vérifié : restauration d'un dump 1.0.3 → protections 1.0.3/1.0.4/1.0.5 ré-appliquées."),
+    ("17", "TRACE-2026-007 (moyenne) : régression de sécurité à la restauration. Une sauvegarde contient tout le schéma (droits, fonctions, triggers) à sa date ; trace_restore.sh (pg_restore --clean) remplaçait le schéma sans rejouer les migrations, de sorte qu'une sauvegarde ancienne réintroduisait silencieusement les correctifs de sécurité au niveau base.", "Corrigé (10/12/2026)", "trace-server 1.0.7 : trace_restore.sh rejoue toutes les migrations (idempotentes) après la restauration, réalignant la base sur la version installée, puis resynchronise le secret JWT. Vérifié : restauration d'un dump 1.0.3 → protections 1.0.3/1.0.4/1.0.5 ré-appliquées."),
 ]
 pdf.wrap_table(["#", "Constat", "Sévérité", "Recommandation"], rows5, w5, align=["CENTER", "LEFT", "CENTER", "LEFT"],
                 row_colors=[GREEN_BG, GREEN_BG, GREEN_BG, None, GREEN_BG, None, GREEN_BG, GREEN_BG, GREEN_BG, GREEN_BG, GREEN_BG, GREEN_BG, GREEN_BG, GREEN_BG, GREEN_BG, None, GREEN_BG])
@@ -501,7 +501,7 @@ pdf.wrap_table(["#", "Constat", "Sévérité", "Recommandation"], rows5, w5, ali
 pdf.add_page()
 pdf.h1("6. Processus de maintenance et audit")
 pdf.h2("6.1. Veille sur les dépendances")
-pdf.body("Contrairement aux projets Node.js, mobiTrace n'utilise pas de package-lock.json. La veille doit donc être proactive :", size=8.8)
+pdf.body("Contrairement aux projets Node.js, TRACE n'utilise pas de package-lock.json. La veille doit donc être proactive :", size=8.8)
 pdf.bullet("Système et paquets Debian : rejouer la résolution de dépendances (§9) sur des images Debian 13 à jour, ou, dès qu'une VM TRACE existe, comparer à un dpkg-query -W réel.", bold_prefix="Système : ")
 pdf.bullet("Les fichiers vendorisés actifs dans utils/ (bwip-js, jspdf.umd.min.js) et dsfr-v1.15.2/ doivent être remplacés manuellement en cas de vulnérabilité majeure publiée (veille GitHub/OSV.dev). JsBarcode reste présent mais n'est plus utilisé par l'interface actuelle.", bold_prefix="Bibliothèques JS actives : ")
 pdf.bullet("utils/archives/ a été supprimé en trace-server 1.0.3. Ne pas réintroduire de copies archivées dans le répertoire servi par nginx : tout fichier présent sous /var/www/html/TRACE/ est accessible.", bold_prefix="Bibliothèques archivées : ")
@@ -516,7 +516,7 @@ pdf.bullet("/etc/sudoers.d/mobitrace-print accorde à www-data l'exécution sans
 pdf.h2("6.3. Gestion du patrimoine logiciel")
 pdf.bullet("Creative Commons (CC BY-NC-SA).", bold_prefix="Licence : ")
 pdf.bullet("GitHub (public). Permet l'utilisation d'outils d'analyse automatique (Dependabot, CodeQL) même sur du code Vanilla JS.", bold_prefix="Dépôt : ")
-pdf.bullet("trace-server 1.0.6, trace-zebra-printer 1.0.2, trace-backup-client, trace-backup-server et trace-backup-server-survey 1.0.1. Incrémenter le numéro de version à chaque modification des scripts postinst ou des fichiers embarqués, et régénérer les .deb via build.sh (qui accepte la liste des seuls paquets à reconstruire). Toute évolution du schéma passe par un fichier usr/share/trace/migrations/<version>.sql.", bold_prefix="Paquets Debian : ")
+pdf.bullet("trace-server 1.0.7, trace-zebra-printer 1.0.2, trace-backup-client, trace-backup-server et trace-backup-server-survey 1.0.1. Incrémenter le numéro de version à chaque modification des scripts postinst ou des fichiers embarqués, et régénérer les .deb via build.sh (qui accepte la liste des seuls paquets à reconstruire). Toute évolution du schéma passe par un fichier usr/share/trace/migrations/<version>.sql.", bold_prefix="Paquets Debian : ")
 
 # =============================================================================
 # 7-8. ANNEXES

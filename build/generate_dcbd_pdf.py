@@ -1,6 +1,6 @@
 """
 Génération du PDF : Dossier d'Architecture et de Conception de la Base de Données
-(DCBD) — mobiTrace. Source de vérité unique ; régénéré à chaque exécution.
+(DCBD) — TRACE. Source de vérité unique ; régénéré à chaque exécution.
 Mis à jour pour l'état de sécurité de trace-server 1.0.6 (releases 1.0.3 → 1.0.6).
 """
 from pathlib import Path
@@ -25,13 +25,13 @@ def image_c(pdf, name, w=C.CONTENT_W):
     pdf.ln(2)
 
 
-pdf = C.PDF(footer_label="Dossier d'Architecture BDD — mobiTrace")
-pdf.set_title("Dossier d'Architecture et de Conception de la Base de Données — mobiTrace")
-pdf.set_author("mobiTrace / DGFiP")
+pdf = C.PDF(footer_label="Dossier d'Architecture BDD — TRACE")
+pdf.set_title("Dossier d'Architecture et de Conception de la Base de Données — TRACE")
+pdf.set_author("TRACE / DGFiP")
 
 pdf.title_page(
     ["Dossier d'Architecture et de Conception", "de la Base de Données (DCBD)"],
-    ["Projet : mobiTrace (Traçabilité, Réemploi et Affectation Circulaire des Équipements)",
+    ["Projet : TRACE (Traçabilité, Réemploi et Affectation Circulaire des Équipements)",
      "Moteur : PostgreSQL 17 + PostgREST", "Version : 2.2"])
 pdf.ln(8)
 pdf.note("Cette édition 2.2 met à jour le modèle de sécurité (matrice RBAC, droits de la vue et des "
@@ -40,7 +40,7 @@ pdf.note("Cette édition 2.2 met à jour le modèle de sécurité (matrice RBAC,
 
 # =============================================================================
 pdf.h1("1. Modèle Conceptuel et Logique de Données (MCD / MLD)")
-pdf.body("L'architecture relationnelle de mobiTrace est construite autour de l'équipement physique (le "
+pdf.body("L'architecture relationnelle de TRACE est construite autour de l'équipement physique (le "
          "mobilier) qui fait le lien entre une définition abstraite (le gabarit) et une affectation "
          "spatiale/administrative (lieu et structure).")
 pdf.h3("Entités et cardinalités")
@@ -129,7 +129,7 @@ pdf.note("Droits (1.0.4) : SELECT accordé à agent, administrateur, lecteur. Le
 
 # =============================================================================
 pdf.h1("3. Modèle Physique de Données (MPD) et Optimisations")
-pdf.body("mobiTrace repose sur une architecture « Database-Centric ». La base ne se contente pas de stocker, "
+pdf.body("TRACE repose sur une architecture « Database-Centric ». La base ne se contente pas de stocker, "
          "elle exécute la logique métier.")
 pdf.h2("3.1 Indexation haute performance")
 pdf.wrap_table(
