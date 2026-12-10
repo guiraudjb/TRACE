@@ -1,0 +1,10 @@
+Version 1.0.6 — sortie : /home/adm1/trace-debs-departements
+  ✓ département 75 : trace-server_1.0.6_75_all.deb
+  ✓ département 77 : trace-server_1.0.6_77_all.deb
+  ✓ département 78 : trace-server_1.0.6_78_all.deb
+  ✓ département 91 : trace-server_1.0.6_91_all.deb
+  ✓ département 92 : trace-server_1.0.6_92_all.deb
+  ✓ département 93 : trace-server_1.0.6_93_all.deb
+  ✓ département 94 : trace-server_1.0.6_94_all.deb
+  ✓ département 95 : trace-server_1.0.6_95_all.deb
+Terminé. Installer sur un serveur : sudo apt install ./trace-server_1.0.6_<NN>_all.deb
