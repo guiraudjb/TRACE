@@ -211,6 +211,28 @@ TRACE maintient un "Bill of Materials" (BOM) strict pour sa veille de sécurité
 - **Rôle anonyme PostgREST :** `divagil` est `NOINHERIT` ; il ne peut que basculer (`SET ROLE`) vers le rôle porté par le JWT. Sans jeton, seuls `rpc/login`, `rpc/me`, `rpc/logout` et les quelques objets accordés explicitement à `divagil` sont accessibles
 - **SBOM :** `sbom/trace-sbom-cyclonedx.json` (CycloneDX 1.6), régénéré à chaque release
 
+Procédure de divulgation responsable, versions supportées et portée des tests :
+voir **[`SECURITY.md`](SECURITY.md)**.
+
+### Choix de conception (comportements intentionnels)
+
+Principe directeur : **TRACE doit aider le métier, pas le freiner.** Certaines
+capacités puissantes sont **voulues** et ne constituent pas des failles — un auditeur
+ou un repreneur doit le savoir avant de conclure :
+
+- **Traitement de masse par import.** Le bouton « Import fichier » permet de créer ou
+  réaffecter des centaines d'équipements en une opération. Un agent qui réaffecte 100
+  bureaux à un site ne doit pas saisir ligne par ligne : il n'y a donc **volontairement
+  pas** de plafond de lignes (`db-max-rows` absent). Chaque changement reste journalisé
+  dans l'audit inaltérable.
+- **Droits d'édition de l'agent** au niveau colonne (réaffectation, statut, remarques) ;
+  les colonnes d'identité et le modèle (`gabarit_id`) lui sont interdits.
+- **Architecture *database-centric*** : logique métier en base, sans serveur applicatif
+  (surface d'attaque réduite, pas une lacune).
+- **Certificat TLS auto-signé** par défaut, à remplacer en production.
+
+La liste complète figure dans [`SECURITY.md`](SECURITY.md).
+
 ---
 
 ## Développement et contribution
@@ -220,3 +242,7 @@ Le projet ne requiert aucune étape de build complexe (pas de Webpack ni de Vite
 Le schéma PostgreSQL source se trouve dans `build/trace-server/usr/share/trace/schema.sql`.
 
 Le projet suit une démarche « Public Money, Public Code » : le code source est public et auditable, sous licence Creative Commons (CC BY-NC-SA), pour que toute structure publique puisse le reprendre et moderniser sa gestion d'inventaire.
+
+Pour reprendre ou faire évoluer le code (organisation du dépôt, évolution du schéma,
+régénération de la documentation et des paquets, publication d'une release) :
+voir **[`CONTRIBUTING.md`](CONTRIBUTING.md)**.
